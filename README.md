@@ -93,4 +93,4 @@ NoirLight/
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute.
+This project is licensed under the [MIT License](LICENSE.md). Feel free to use, modify, and distribute.
