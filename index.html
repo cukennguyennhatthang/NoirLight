@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0c" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NoirLight — Studio Screen Lamp</title>
+  <!-- Inline SVG Favicon matching NoirLight logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='15' y='10' width='34' height='44' rx='7' fill='none' stroke='%23ffffff' stroke-width='3.2'/%3E%3Cline x1='15' y1='34' x2='49' y2='34' stroke='%23ffffff' stroke-width='2.6'/%3E%3Cpath d='M23 34 A9 9 0 0 1 41 34 Z' fill='%23ffffff'/%3E%3Cg stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'%3E%3Cline x1='32' y1='21' x2='32' y2='13'/%3E%3Cline x1='26.5' y1='22.5' x2='22' y2='14.5'/%3E%3Cline x1='37.5' y1='22.5' x2='42' y2='14.5'/%3E%3Cline x1='22.5' y1='25.5' x2='17' y2='20.5'/%3E%3Cline x1='41.5' y1='25.5' x2='47' y2='20.5'/%3E%3Cline x1='20.5' y1='29.5' x2='16.5' y2='27.5'/%3E%3Cline x1='43.5' y1='29.5' x2='47.5' y2='27.5'/%3E%3Cline x1='20' y1='32' x2='16.5' y2='31.5'/%3E%3Cline x1='44' y1='32' x2='47.5' y2='31.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dark Liquid Glass Theme */
+    html[data-theme="dark"] {
+      --glass-bg: rgba(24, 24, 28, 0.72);
+      --glass-bg-strong: rgba(20, 20, 24, 0.86);
+      --glass-surface: rgba(255, 255, 255, 0.07);
+      --glass-surface-hover: rgba(255, 255, 255, 0.13);
+      --glass-surface-active: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-strong: rgba(255, 255, 255, 0.26);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 2px 12px rgba(0, 0, 0, 0.35);
+      --text-primary: #f5f5f7;
+      --text-secondary: rgba(245, 245, 247, 0.68);
+      --text-muted: rgba(245, 245, 247, 0.48);
+      --accent-bg: #ffffff;
+      --accent-text: #0a0a0c;
+      --danger-bg: rgba(255, 69, 58, 0.22);
+      --danger-border: rgba(255, 69, 58, 0.45);
+      --danger-text: #ff6961;
+      --kbd-bg: rgba(255, 255, 255, 0.11);
+      --kbd-border: rgba(255, 255, 255, 0.2);
+      --slider-track: rgba(255, 255, 255, 0.18);
+      --slider-thumb: #ffffff;
+      --modal-backdrop: rgba(0, 0, 0, 0.58);
+      --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Light Liquid Glass Theme */
+    html[data-theme="light"] {
+      --glass-bg: rgba(246, 246, 250, 0.78);
+      --glass-bg-strong: rgba(250, 250, 254, 0.9);
+      --glass-surface: rgba(0, 0, 0, 0.055);
+      --glass-surface-hover: rgba(0, 0, 0, 0.1);
+      --glass-surface-active: rgba(0, 0, 0, 0.16);
+      --glass-border: rgba(0, 0, 0, 0.13);
+      --glass-border-strong: rgba(0, 0, 0, 0.22);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.22), 0 2px 14px rgba(0, 0, 0, 0.12);
+      --text-primary: #111114;
+      --text-secondary: rgba(17, 17, 20, 0.68);
+      --text-muted: rgba(17, 17, 20, 0.48);
+      --accent-bg: #111114;
+      --accent-text: #ffffff;
+      --danger-bg: rgba(255, 59, 48, 0.14);
+      --danger-border: rgba(255, 59, 48, 0.36);
+      --danger-text: #d70015;
+      --kbd-bg: rgba(0, 0, 0, 0.07);
+      --kbd-border: rgba(0, 0, 0, 0.15);
+      --slider-track: rgba(0, 0, 0, 0.15);
+      --slider-thumb: #111114;
+      --modal-backdrop: rgba(0, 0, 0, 0.38);
+      --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: #000000;
+      color: var(--text-primary);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ========================
+       1. LIGHT STAGE & SURFACE
+       ======================== */
+    #light-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #000000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #light-surface {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      overflow: hidden;
+      transition:
+        top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: top, left, width, height, border-radius, background-color;
+    }
+
+    /* 6 Lighting Zones */
+    #light-surface.zone-full {
+      top: 0; left: 0; width: 100%; height: 100%;
+      border-radius: 0;
+    }
+    #light-surface.zone-left {
+      top: 0; left: 0; width: 50%; height: 100%;
+      border-radius: 0;
+    }
+    #light-surface.zone-right {
+      top: 0; left: 50%; width: 50%; height: 100%;
+      border-radius: 0;
+    }
+    #light-surface.zone-top {
+      top: 0; left: 0; width: 100%; height: 50%;
+      border-radius: 0;
+    }
+    #light-surface.zone-bottom {
+      top: 50%; left: 0; width: 100%; height: 50%;
+      border-radius: 0;
+    }
+    #light-surface.zone-softbox {
+      top: 10%;
+      left: 10%;
+      width: 80%;
+      height: 80%;
+      border-radius: 36px;
+    }
+
+    #drops-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #drops-canvas.active {
+      opacity: 1;
+    }
+
+    /* ========================
+       2. FLOATING RESTORE BUTTON
+       ======================== */
+    #restore-btn {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      right: max(20px, env(safe-area-inset-right, 20px));
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.94);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth), visibility var(--transition-smooth);
+    }
+    #restore-btn.visible {
+      opacity: 0.82;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    #restore-btn.visible:hover {
+      opacity: 1;
+      transform: translateY(-2px) scale(1.03);
+    }
+    html[dir="rtl"] #restore-btn {
+      right: auto;
+      left: max(20px, env(safe-area-inset-left, 20px));
+    }
+
+    /* ========================
+       3. CONTROL CENTER PANEL
+       ======================== */
+    #control-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(16px, env(safe-area-inset-bottom, 16px));
+      pointer-events: none;
+    }
+
+    #control-center {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: auto;
+      transform-origin: center center;
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth), visibility var(--transition-smooth);
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+
+    #control-center::-webkit-scrollbar {
+      width: 5px;
+    }
+    #control-center::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 99px;
+    }
+
+    #control-center.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.94) translateY(10px);
+    }
+
+    /* Header */
+    .cc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+      flex-shrink: 0;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .status-dot.off {
+      background: #ff453a;
+      box-shadow: 0 0 8px rgba(255, 69, 58, 0.65);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .icon-btn:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .spinning svg {
+      animation: spinCCW 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mode Switcher */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      position: relative;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-btn:hover {
+      background: var(--glass-surface-hover);
+    }
+    .mode-btn:active {
+      transform: scale(0.96);
+    }
+    .mode-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .mode-btn.danger-btn {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .mode-btn.danger-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .prismatic-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: conic-gradient(from 0deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+    }
+    .mode-btn.cycle-btn.active {
+      background: linear-gradient(135deg, rgba(255, 59, 48, 0.92), rgba(175, 82, 222, 0.92), rgba(0, 122, 255, 0.92));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Card Section */
+    .cc-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-panel {
+      display: none;
+      animation: fadeSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sub-panel.open {
+      display: flex;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Sliders */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--glass-surface-hover);
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid rgba(128, 128, 128, 0.25);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid rgba(128, 128, 128, 0.25);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    #kelvin-slider {
+      background: linear-gradient(90deg, #ff9329 0%, #ffd2a1 28%, #fff8f0 48%, #e4f0ff 72%, #b5d6ff 100%);
+    }
+
+    /* Color Picker Row */
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      background: var(--glass-surface-hover);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+    }
+    #custom-color-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    #custom-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    #custom-color-input::-webkit-color-swatch {
+      border: 1.5px solid rgba(128, 128, 128, 0.4);
+      border-radius: 50%;
+    }
+    .hex-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Studio Quick Presets */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .preset-chip {
+      height: 28px;
+      border-radius: 9px;
+      border: 1.5px solid var(--glass-border);
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .preset-chip:hover {
+      transform: translateY(-2px) scale(1.05);
+      border-color: var(--text-primary);
+    }
+
+    /* Pill / Segment Groups */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      flex: 1 1 auto;
+      min-width: 72px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    .pill-btn:hover {
+      background: var(--glass-surface-hover);
+    }
+    .pill-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Live Cycle Preview Bar */
+    .cycle-live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--glass-surface-hover);
+      border: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+    }
+    .cycle-live-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cycle-live-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .cycle-live-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--transition-fast);
+    }
+    .mini-btn:hover {
+      background: var(--glass-surface-active);
+    }
+    .mini-btn.active-accent {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Lighting Zones Grid */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    /* Compact Shortcuts Footer inside Panel */
+    .shortcuts-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .shortcut-item span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* ========================
+       4. MODALS (LANGUAGE & ABOUT)
+       ======================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: min(86dvh, 720px);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+
+    /* Language Search */
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--glass-border-strong);
+      background: var(--glass-surface-hover);
+    }
+
+    .lang-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .lang-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: start;
+      transition: all var(--transition-fast);
+    }
+    .lang-item:hover {
+      background: var(--glass-surface-hover);
+    }
+    .lang-item.active {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .lang-native {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lang-sub {
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    /* About Modal Styles (NoirFlash-inspired) */
+    .about-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 6px 0 4px;
+    }
+    .about-logo-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-surface-hover);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+    .about-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 380px;
+    }
+
+    /* Author Card */
+    .author-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+    }
+    .author-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .author-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface-hover);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .social-btn:hover {
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+    .social-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .feature-card {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .feature-card h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .feature-card p {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .care-note {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .primary-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+    .primary-btn:hover { opacity: 0.9; }
+    .primary-btn:active { transform: scale(0.96); }
+
+    /* ========================
+       5. TOAST NOTIFICATION
+       ======================== */
+    #toast {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top, 18px));
+      left: 50%;
+      z-index: 50;
+      transform: translate(-50%, -14px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 480px) {
+      #control-center {
+        padding: 15px;
+        border-radius: 22px;
+      }
+      .feature-grid, .lang-list {
+        grid-template-columns: 1fr;
+      }
+      .mode-btn {
+        font-size: 12px;
+        padding: 9px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LIGHT STAGE & SURFACE -->
+  <div id="light-stage" role="button" aria-label="Toggle Control Center">
+    <div id="light-surface" class="zone-full">
+      <canvas id="drops-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- 2. FLOATING RESTORE BUTTON -->
+  <button id="restore-btn" type="button" aria-label="Show Controls">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+    <span data-i18n="showControls">Điều khiển</span>
+  </button>
+
+  <!-- 3. LIQUID GLASS CONTROL CENTER -->
+  <div id="control-wrapper">
+    <aside id="control-center" aria-label="NoirLight Control Center">
+      <!-- Header -->
+      <div class="cc-header">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#000000"/>
+            <rect x="15" y="10" width="34" height="44" rx="7" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+            <line x1="15" y1="34" x2="49" y2="34" stroke="#ffffff" stroke-width="2.6"/>
+            <path d="M23 34 A9 9 0 0 1 41 34 Z" fill="#ffffff"/>
+            <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+              <line x1="32" y1="21" x2="32" y2="13"/>
+              <line x1="26.5" y1="22.5" x2="22" y2="14.5"/>
+              <line x1="37.5" y1="22.5" x2="42" y2="14.5"/>
+              <line x1="22.5" y1="25.5" x2="17" y2="20.5"/>
+              <line x1="41.5" y1="25.5" x2="47" y2="20.5"/>
+              <line x1="20.5" y1="29.5" x2="16.5" y2="27.5"/>
+              <line x1="43.5" y1="29.5" x2="47.5" y2="27.5"/>
+              <line x1="20" y1="32" x2="16.5" y2="31.5"/>
+              <line x1="44" y1="32" x2="47.5" y2="31.5"/>
+            </g>
+          </svg>
+          <span id="status-dot" class="status-dot"></span>
+          <span class="brand-title">NoirLight</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-about" class="icon-btn" type="button" title="About (I)" aria-label="About">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+          <button id="btn-theme" class="icon-btn" type="button" title="Theme (T)" aria-label="Theme">
+            <span id="theme-icon"></span>
+          </button>
+          <button id="btn-lang" class="icon-btn" type="button" title="Language (L)" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="lang-code-label">VI</span>
+          </button>
+          <button id="btn-reset" class="icon-btn" type="button" title="Reset (R)" aria-label="Reset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="icon-btn" type="button" title="Fullscreen (F)" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button id="btn-hide" class="icon-btn" type="button" title="Hide Panel (H)" aria-label="Hide Panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (6 Buttons: White, Black, Custom, Drops, Color Cycle, Quick Off) -->
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="white" type="button" data-i18n="modeWhite">Trắng</button>
+        <button class="mode-btn" data-mode="black" type="button" data-i18n="modeBlack">Đen</button>
+        <button class="mode-btn" data-mode="custom" type="button" data-i18n="modeCustom">Tùy chỉnh</button>
+        <button class="mode-btn" data-mode="drops" type="button" data-i18n="modeDrops">Giọt nước</button>
+        <button class="mode-btn cycle-btn" data-mode="cycle" type="button">
+          <span class="prismatic-dot"></span>
+          <span data-i18n="modeCycle">Đổi màu</span>
+        </button>
+        <button id="btn-quick-off" class="mode-btn danger-btn" type="button" data-i18n="quickOff">Tắt nhanh</button>
+      </div>
+
+      <!-- Core Lighting Sliders -->
+      <div class="cc-card">
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="brightness">Độ sáng</span>
+            <span id="brightness-val" class="slider-val">100%</span>
+          </div>
+          <input id="brightness-slider" type="range" min="0" max="100" value="100" />
+        </div>
+
+        <div class="slider-group" id="kelvin-group">
+          <div class="slider-header">
+            <span data-i18n="colorTemp">Nhiệt độ màu</span>
+            <span id="kelvin-val" class="slider-val">5600K</span>
+          </div>
+          <input id="kelvin-slider" type="range" min="2500" max="10000" step="100" value="5600" />
+        </div>
+
+        <div class="color-row" id="custom-color-row">
+          <span style="font-size:13px;font-weight:600;" data-i18n="customColor">Màu cá nhân hóa</span>
+          <label class="color-picker-wrap">
+            <input id="custom-color-input" type="color" value="#ffffff" />
+            <span id="hex-label" class="hex-badge">#FFFFFF</span>
+          </label>
+        </div>
+
+        <div class="preset-row" aria-label="Studio Presets">
+          <button class="preset-chip" type="button" data-preset="pure" style="background:#ffffff;" title="Pure White"></button>
+          <button class="preset-chip" type="button" data-preset="warm" style="background:#ffc68a;" title="Warm 3200K"></button>
+          <button class="preset-chip" type="button" data-preset="daylight" style="background:#fff6ed;" title="Daylight 5600K"></button>
+          <button class="preset-chip" type="button" data-preset="cool" style="background:#cfe4ff;" title="Cool 7500K"></button>
+          <button class="preset-chip" type="button" data-preset="peach" style="background:#ffd1c1;" title="Beauty Peach"></button>
+          <button class="preset-chip" type="button" data-preset="oled" style="background:#000000;" title="OLED Black"></button>
+        </div>
+      </div>
+
+      <!-- NEW: Color Cycle Sub-Panel -->
+      <div id="cycle-panel" class="cc-card sub-panel">
+        <div class="section-title">
+          <span data-i18n="cycleSettings">Cài đặt đổi màu</span>
+          <span style="font-family:var(--font-mono);opacity:0.75;">C / P</span>
+        </div>
+
+        <div class="slider-group">
+          <span style="font-size:12px;font-weight:600;color:var(--text-secondary);" data-i18n="cyclePalette">Kiểu màu</span>
+          <div class="pill-group" id="cycle-palette-group">
+            <button class="pill-btn active" data-palette="rainbow" type="button" data-i18n="palRainbow">Cầu vồng</button>
+            <button class="pill-btn" data-palette="sunset" type="button" data-i18n="palSunset">Hoàng hôn</button>
+            <button class="pill-btn" data-palette="ocean" type="button" data-i18n="palOcean">Đại dương</button>
+            <button class="pill-btn" data-palette="pastel" type="button" data-i18n="palPastel">Pastel</button>
+            <button class="pill-btn" data-palette="neon" type="button" data-i18n="palNeon">Neon</button>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <span style="font-size:12px;font-weight:600;color:var(--text-secondary);" data-i18n="cycleTransition">Chuyển tiếp</span>
+          <div class="pill-group" id="cycle-style-group">
+            <button class="pill-btn active" data-cstyle="smooth" type="button" data-i18n="transSmooth">Mượt mà</button>
+            <button class="pill-btn" data-cstyle="breathe" type="button" data-i18n="transBreathe">Nhịp thở</button>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="cycleSpeed">Tốc độ chuyển</span>
+            <span id="cycle-speed-val" class="slider-val">1.0x</span>
+          </div>
+          <input id="cycle-speed-slider" type="range" min="0.1" max="5.0" step="0.1" value="1.0" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="cycleSaturation">Độ bão hòa</span>
+            <span id="cycle-sat-val" class="slider-val">85%</span>
+          </div>
+          <input id="cycle-sat-slider" type="range" min="20" max="100" step="1" value="85" />
+        </div>
+
+        <!-- Live Color Preview + Pause/Resume + Apply -->
+        <div class="cycle-live-bar">
+          <div class="cycle-live-left">
+            <span id="cycle-live-swatch" class="cycle-live-swatch" style="background:#ff3b30;"></span>
+            <span id="cycle-live-hex" class="hex-badge">#FF3B30</span>
+          </div>
+          <div class="cycle-live-actions">
+            <button id="btn-cycle-pause" class="mini-btn" type="button" data-i18n="pause">Tạm dừng</button>
+            <button id="btn-cycle-apply" class="mini-btn active-accent" type="button" data-i18n="applyColor">Áp dụng màu này</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liquid Drops Sub-Panel -->
+      <div id="drops-panel" class="cc-card sub-panel">
+        <div class="section-title">
+          <span data-i18n="dropsSettings">Cài đặt giọt nước</span>
+          <span style="font-family:var(--font-mono);opacity:0.75;">D</span>
+        </div>
+
+        <div class="pill-group" id="drops-style-group">
+          <button class="pill-btn active" data-dstyle="mist" type="button" data-i18n="dropMist">Sương mờ</button>
+          <button class="pill-btn" data-dstyle="liquid" type="button" data-i18n="dropLiquid">Giọt lỏng</button>
+          <button class="pill-btn" data-dstyle="aurora" type="button" data-i18n="dropAurora">Cực quang</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="speed">Tốc độ</span>
+            <span id="drops-speed-val" class="slider-val">1.0x</span>
+          </div>
+          <input id="drops-speed-slider" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="dropCount">Số lượng giọt</span>
+            <span id="drops-count-val" class="slider-val">7</span>
+          </div>
+          <input id="drops-count-slider" type="range" min="3" max="14" step="1" value="7" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span data-i18n="blur">Độ mờ</span>
+            <span id="drops-blur-val" class="slider-val">75%</span>
+          </div>
+          <input id="drops-blur-slider" type="range" min="0" max="100" step="5" value="75" />
+        </div>
+      </div>
+
+      <!-- Lighting Zones -->
+      <div class="cc-card">
+        <div class="section-title">
+          <span data-i18n="lightingZone">Vùng chiếu sáng</span>
+        </div>
+        <div class="zone-grid" id="zone-group">
+          <button class="pill-btn active" data-zone="full" type="button" data-i18n="zoneFull">Toàn màn hình</button>
+          <button class="pill-btn" data-zone="left" type="button" data-i18n="zoneLeft">Nửa trái</button>
+          <button class="pill-btn" data-zone="right" type="button" data-i18n="zoneRight">Nửa phải</button>
+          <button class="pill-btn" data-zone="top" type="button" data-i18n="zoneTop">Nửa trên</button>
+          <button class="pill-btn" data-zone="bottom" type="button" data-i18n="zoneBottom">Nửa dưới</button>
+          <button class="pill-btn" data-zone="softbox" type="button" data-i18n="zoneSoftbox">Đèn Softbox</button>
+        </div>
+      </div>
+
+      <!-- Quick Shortcuts Hint -->
+      <div class="cc-card">
+        <div class="section-title">
+          <span data-i18n="shortcutsTitle">Phím tắt & Mẹo</span>
+        </div>
+        <div class="shortcuts-mini">
+          <div class="shortcut-item"><kbd>Space</kbd><span data-i18n="scSpace">Trắng / Đen</span></div>
+          <div class="shortcut-item"><kbd>H</kbd><span data-i18n="scHide">Ẩn / Hiện bảng</span></div>
+          <div class="shortcut-item"><kbd>C</kbd><span data-i18n="scCycle">Đổi màu</span></div>
+          <div class="shortcut-item"><kbd>P</kbd><span data-i18n="scPause">Tạm dừng màu</span></div>
+          <div class="shortcut-item"><kbd>D</kbd><span data-i18n="scDrops">Giọt nước</span></div>
+          <div class="shortcut-item"><kbd>F</kbd><span data-i18n="scFull">Toàn màn hình</span></div>
+          <div class="shortcut-item"><kbd>T</kbd><span data-i18n="scTheme">Sáng / Tối</span></div>
+          <div class="shortcut-item"><kbd>R</kbd><span data-i18n="scReset">Đặt lại</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 4A. LANGUAGE MODAL (36 Languages + Search) -->
+  <div id="lang-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="lang-modal-title" class="modal-title" data-i18n="selectLanguage">Chọn ngôn ngữ (36)</h2>
+        <button id="btn-close-lang" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input id="lang-search" class="search-input" type="text" placeholder="Tìm kiếm ngôn ngữ..." data-i18n-placeholder="searchLang" autocomplete="off" />
+        <div id="lang-list" class="lang-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4B. ABOUT MODAL (NoirFlash-inspired) -->
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="about-modal-title" class="modal-title" data-i18n="aboutTitle">Giới thiệu NoirLight</h2>
+        <button id="btn-close-about" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="about-hero">
+          <svg class="about-logo-lg" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#000000"/>
+            <rect x="15" y="10" width="34" height="44" rx="7" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+            <line x1="15" y1="34" x2="49" y2="34" stroke="#ffffff" stroke-width="2.6"/>
+            <path d="M23 34 A9 9 0 0 1 41 34 Z" fill="#ffffff"/>
+            <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+              <line x1="32" y1="21" x2="32" y2="13"/>
+              <line x1="26.5" y1="22.5" x2="22" y2="14.5"/>
+              <line x1="37.5" y1="22.5" x2="42" y2="14.5"/>
+              <line x1="22.5" y1="25.5" x2="17" y2="20.5"/>
+              <line x1="41.5" y1="25.5" x2="47" y2="20.5"/>
+              <line x1="20.5" y1="29.5" x2="16.5" y2="27.5"/>
+              <line x1="43.5" y1="29.5" x2="47.5" y2="27.5"/>
+              <line x1="20" y1="32" x2="16.5" y2="31.5"/>
+              <line x1="44" y1="32" x2="47.5" y2="31.5"/>
+            </g>
+          </svg>
+          <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em;">NoirLight</div>
+          <div class="about-badges">
+            <span class="badge">v2.4</span>
+            <span class="badge">100% Offline</span>
+            <span class="badge">Single-File HTML</span>
+          </div>
+          <p class="about-desc" data-i18n="aboutDesc">
+            Biến màn hình điện thoại, máy tính bảng hoặc máy tính thành đèn studio chuyên nghiệp với trung tâm điều khiển Liquid Glass lấy cảm hứng từ NoirFlash.
+          </p>
+        </div>
+
+        <!-- Author Card -->
+        <div class="author-card">
+          <div class="author-info">
+            <span class="author-label" data-i18n="authorLabel">Tác giả</span>
+            <span class="author-name">NNTW</span>
+          </div>
+          <div class="social-links">
+            <a class="social-btn" href="https://www.tiktok.com/@nnt.nw" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>@nnt.nw</span>
+            </a>
+            <a class="social-btn" href="https://github.com/cukennguyennhatthang/NoirLight" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4-Card Feature Grid -->
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4 data-i18n="feat1Title">Đèn Studio Toàn Màn Hình</h4>
+            <p data-i18n="feat1Desc">Trắng tinh khiết, đen OLED, nhiệt độ màu 2500K–10000K và 6 vùng chiếu sáng gồm Softbox.</p>
+          </div>
+          <div class="feature-card">
+            <h4 data-i18n="feat2Title">Giọt Nước & Đổi Màu</h4>
+            <p data-i18n="feat2Desc">Hiệu ứng giọt nước 60fps cùng chế độ đổi màu liên tục 5 bảng màu, nhịp thở và khóa màu tức thì.</p>
+          </div>
+          <div class="feature-card">
+            <h4 data-i18n="feat3Title">Liquid Glass Tự Động</h4>
+            <p data-i18n="feat3Desc">Tự động chuyển Sáng/Tối theo hệ thống, kính mờ sắc nét trên mọi nền ánh sáng.</p>
+          </div>
+          <div class="feature-card">
+            <h4 data-i18n="feat4Title">36 Ngôn Ngữ & Ngoại Tuyến</h4>
+            <p data-i18n="feat4Desc">Hỗ trợ đầy đủ 36 ngôn ngữ kèm bố cục RTL, chạy 100% ngoại tuyến trong 1 tệp duy nhất.</p>
+          </div>
+        </div>
+
+        <!-- Complete Keyboard Shortcuts -->
+        <div class="cc-card">
+          <div class="section-title"><span data-i18n="allShortcuts">Tất cả phím tắt</span></div>
+          <div class="shortcuts-mini">
+            <div class="shortcut-item"><kbd>Space</kbd><span data-i18n="scSpace">Trắng / Đen</span></div>
+            <div class="shortcut-item"><kbd>H</kbd><span data-i18n="scHide">Ẩn / Hiện bảng</span></div>
+            <div class="shortcut-item"><kbd>F</kbd><span data-i18n="scFull">Toàn màn hình</span></div>
+            <div class="shortcut-item"><kbd>D</kbd><span data-i18n="scDrops">Giọt nước</span></div>
+            <div class="shortcut-item"><kbd>C</kbd><span data-i18n="scCycle">Đổi màu</span></div>
+            <div class="shortcut-item"><kbd>P</kbd><span data-i18n="scPause">Tạm dừng màu</span></div>
+            <div class="shortcut-item"><kbd>↑ / ↓</kbd><span data-i18n="scBright">Độ sáng ±5%</span></div>
+            <div class="shortcut-item"><kbd>← / →</kbd><span data-i18n="scTemp">Nhiệt độ ±200K</span></div>
+            <div class="shortcut-item"><kbd>T</kbd><span data-i18n="scTheme">Sáng / Tối</span></div>
+            <div class="shortcut-item"><kbd>R</kbd><span data-i18n="scReset">Đặt lại</span></div>
+            <div class="shortcut-item"><kbd>L</kbd><span data-i18n="scLang">Ngôn ngữ</span></div>
+            <div class="shortcut-item"><kbd>I</kbd><span data-i18n="scAbout">Giới thiệu</span></div>
+            <div class="shortcut-item"><kbd>Esc</kbd><span data-i18n="scEsc">Tắt nhanh / Đóng</span></div>
+          </div>
+        </div>
+
+        <div class="care-note" data-i18n="careNote">
+          Lưu ý: Tránh nhìn trực tiếp vào màn hình ở độ sáng tối đa trong phòng tối quá lâu. Khi không sử dụng, chuyển về chế độ Đen (Space) để tiết kiệm pin và bảo vệ màn hình OLED.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <label class="checkbox-label">
+          <input id="chk-about-startup" type="checkbox" />
+          <span data-i18n="showOnStartup">Hiện giới thiệu khi mở ứng dụng</span>
+        </label>
+        <button id="btn-about-ok" class="primary-btn" type="button" data-i18n="close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. SAFE STORAGE (Iframe-safe fallback)
+         ========================================= */
+      const SafeStorage = (() => {
+        const mem = new Map();
+        return {
+          get(key, fallback = null) {
+            try {
+              const v = window.localStorage.getItem(key);
+              return v !== null ? v : (mem.has(key) ? mem.get(key) : fallback);
+            } catch (_) {
+              return mem.has(key) ? mem.get(key) : fallback;
+            }
+          },
+          set(key, val) {
+            mem.set(key, String(val));
+            try { window.localStorage.setItem(key, String(val)); } catch (_) {}
+          }
+        };
+      })();
+
+      /* =========================================
+         2. DYNAMIC APPLE-TOUCH-ICON PNG GENERATOR
+         ========================================= */
+      function generateAppleTouchIcon() {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 180; c.height = 180;
+          const ctx = c.getContext('2d');
+          if (!ctx) return;
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.strokeStyle = '#ffffff';
+          ctx.fillStyle = '#ffffff';
+          ctx.lineWidth = 8.5;
+          ctx.lineCap = 'round';
+          // Outer rounded screen frame
+          const x = 42, y = 28, w = 96, h = 124, r = 20;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          ctx.stroke();
+          // Horizon line
+          ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(42, 96); ctx.lineTo(138, 96); ctx.stroke();
+          // Half sun
+          ctx.beginPath(); ctx.arc(90, 96, 25, Math.PI, 0); ctx.fill();
+          // 9 rays
+          ctx.lineWidth = 6;
+          const angles = [-90, -68, -112, -45, -135, -24, -156, -8, -172];
+          angles.forEach(deg => {
+            const rad = deg * Math.PI / 180;
+            const r1 = 35, r2 = 52;
+            ctx.beginPath();
+            ctx.moveTo(90 + Math.cos(rad) * r1, 96 + Math.sin(rad) * r1);
+            ctx.lineTo(90 + Math.cos(rad) * r2, 96 + Math.sin(rad) * r2);
+            ctx.stroke();
+          });
+          const link = document.createElement('link');
+          link.rel = 'apple-touch-icon';
+          link.href = c.toDataURL('image/png');
+          document.head.appendChild(link);
+        } catch (_) {}
+      }
+
+      /* =========================================
+         3. 36-LANGUAGE I18N DICTIONARY + RTL
+         ========================================= */
+      const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur']);
+
+      const LANGUAGES = [
+        { code: 'vi', native: 'Tiếng Việt', en: 'Vietnamese' },
+        { code: 'en', native: 'English', en: 'English' },
+        { code: 'zh-CN', native: '简体中文', en: 'Chinese (Simplified)' },
+        { code: 'zh-TW', native: '繁體中文', en: 'Chinese (Traditional)' },
+        { code: 'ja', native: '日本語', en: 'Japanese' },
+        { code: 'ko', native: '한국어', en: 'Korean' },
+        { code: 'fr', native: 'Français', en: 'French' },
+        { code: 'de', native: 'Deutsch', en: 'German' },
+        { code: 'es', native: 'Español', en: 'Spanish' },
+        { code: 'pt', native: 'Português', en: 'Portuguese' },
+        { code: 'it', native: 'Italiano', en: 'Italian' },
+        { code: 'ru', native: 'Русский', en: 'Russian' },
+        { code: 'ar', native: 'العربية', en: 'Arabic' },
+        { code: 'hi', native: 'हिन्दी', en: 'Hindi' },
+        { code: 'th', native: 'ไทย', en: 'Thai' },
+        { code: 'id', native: 'Bahasa Indonesia', en: 'Indonesian' },
+        { code: 'ms', native: 'Bahasa Melayu', en: 'Malay' },
+        { code: 'tl', native: 'Filipino', en: 'Filipino' },
+        { code: 'nl', native: 'Nederlands', en: 'Dutch' },
+        { code: 'pl', native: 'Polski', en: 'Polish' },
+        { code: 'tr', native: 'Türkçe', en: 'Turkish' },
+        { code: 'uk', native: 'Українська', en: 'Ukrainian' },
+        { code: 'sv', native: 'Svenska', en: 'Swedish' },
+        { code: 'no', native: 'Norsk', en: 'Norwegian' },
+        { code: 'da', native: 'Dansk', en: 'Danish' },
+        { code: 'fi', native: 'Suomi', en: 'Finnish' },
+        { code: 'cs', native: 'Čeština', en: 'Czech' },
+        { code: 'el', native: 'Ελληνικά', en: 'Greek' },
+        { code: 'he', native: 'עברית', en: 'Hebrew' },
+        { code: 'fa', native: 'فارسی', en: 'Persian' },
+        { code: 'bn', native: 'বাংলা', en: 'Bengali' },
+        { code: 'ur', native: 'اردو', en: 'Urdu' },
+        { code: 'ro', native: 'Română', en: 'Romanian' },
+        { code: 'hu', native: 'Magyar', en: 'Hungarian' },
+        { code: 'km', native: 'ខ្មែរ', en: 'Khmer' },
+        { code: 'lo', native: 'ລາວ', en: 'Lao' }
+      ];
+
+      const EN_BASE = {
+        showControls: 'Controls',
+        modeWhite: 'White',
+        modeBlack: 'Black',
+        modeCustom: 'Custom',
+        modeDrops: 'Drops',
+        modeCycle: 'Color Cycle',
+        quickOff: 'Quick Off',
+        brightness: 'Brightness',
+        colorTemp: 'Color Temp',
+        customColor: 'Custom Color',
+        cycleSettings: 'Color Cycle Settings',
+        cyclePalette: 'Palette',
+        palRainbow: 'Rainbow',
+        palSunset: 'Sunset',
+        palOcean: 'Ocean',
+        palPastel: 'Pastel',
+        palNeon: 'Neon',
+        cycleTransition: 'Transition',
+        transSmooth: 'Smooth',
+        transBreathe: 'Breathe',
+        cycleSpeed: 'Cycle Speed',
+        cycleSaturation: 'Saturation',
+        pause: 'Pause',
+        resume: 'Resume',
+        applyColor: 'Apply Color',
+        dropsSettings: 'Liquid Drops Settings',
+        dropMist: 'Mist',
+        dropLiquid: 'Liquid',
+        dropAurora: 'Aurora',
+        speed: 'Speed',
+        dropCount: 'Drop Count',
+        blur: 'Blur',
+        lightingZone: 'Lighting Zone',
+        zoneFull: 'Fullscreen',
+        zoneLeft: 'Left Half',
+        zoneRight: 'Right Half',
+        zoneTop: 'Top Half',
+        zoneBottom: 'Bottom Half',
+        zoneSoftbox: 'Softbox',
+        shortcutsTitle: 'Shortcuts & Tips',
+        scSpace: 'White / Black',
+        scHide: 'Hide / Show UI',
+        scCycle: 'Color Cycle',
+        scPause: 'Pause Cycle',
+        scDrops: 'Liquid Drops',
+        scFull: 'Fullscreen',
+        scBright: 'Brightness ±5%',
+        scTemp: 'Temp ±200K',
+        scTheme: 'Theme Mode',
+        scReset: 'Reset Defaults',
+        scLang: 'Language',
+        scAbout: 'About',
+        scEsc: 'Quick Off / Close',
+        selectLanguage: 'Select Language (36)',
+        searchLang: 'Search language...',
+        aboutTitle: 'About NoirLight',
+        aboutDesc: 'Turn any phone, tablet, or computer screen into a studio light with a NoirFlash-inspired Liquid Glass control center.',
+        authorLabel: 'Author',
+        feat1Title: 'Studio Screen Light',
+        feat1Desc: 'Pure white, OLED black, 2500K–10000K color temp, and 6 lighting zones including Softbox.',
+        feat2Title: 'Liquid Drops & Color Cycle',
+        feat2Desc: '60fps Liquid Drops canvas plus continuous Color Cycle with 5 palettes, breathe mode, and instant color freeze.',
+        feat3Title: 'Auto Liquid Glass UI',
+        feat3Desc: 'Automatically follows system Dark/Light mode with crisp glass legibility over any light.',
+        feat4Title: '36 Languages & Offline',
+        feat4Desc: 'Full 36-language support with RTL layout, running 100% offline in a single HTML file.',
+        allShortcuts: 'All Keyboard Shortcuts',
+        careNote: 'Note: Avoid staring directly at maximum brightness in dark rooms. Switch to OLED Black (Space) when idle to save battery.',
+        showOnStartup: 'Show About on startup',
+        close: 'Close',
+        toastReset: 'Reset to default settings',
+        toastThemeAuto: 'Theme: Auto (System)',
+        toastThemeLight: 'Theme: Light',
+        toastThemeDark: 'Theme: Dark',
+        toastColorApplied: 'Color applied to Custom mode',
+        toastPaused: 'Color Cycle paused',
+        toastResumed: 'Color Cycle resumed'
+      };
+
+      const TRANSLATIONS = {
+        en: EN_BASE,
+        vi: {
+          showControls: 'Điều khiển',
+          modeWhite: 'Trắng',
+          modeBlack: 'Đen',
+          modeCustom: 'Tùy chỉnh',
+          modeDrops: 'Giọt nước',
+          modeCycle: 'Đổi màu',
+          quickOff: 'Tắt nhanh',
+          brightness: 'Độ sáng',
+          colorTemp: 'Nhiệt độ màu',
+          customColor: 'Màu cá nhân hóa',
+          cycleSettings: 'Cài đặt đổi màu',
+          cyclePalette: 'Kiểu màu',
+          palRainbow: 'Cầu vồng',
+          palSunset: 'Hoàng hôn',
+          palOcean: 'Đại dương',
+          palPastel: 'Pastel',
+          palNeon: 'Neon',
+          cycleTransition: 'Chuyển tiếp',
+          transSmooth: 'Mượt mà',
+          transBreathe: 'Nhịp thở',
+          cycleSpeed: 'Tốc độ chuyển',
+          cycleSaturation: 'Độ bão hòa',
+          pause: 'Tạm dừng',
+          resume: 'Tiếp tục',
+          applyColor: 'Áp dụng màu này',
+          dropsSettings: 'Cài đặt giọt nước',
+          dropMist: 'Sương mờ',
+          dropLiquid: 'Giọt lỏng',
+          dropAurora: 'Cực quang',
+          speed: 'Tốc độ',
+          dropCount: 'Số lượng giọt',
+          blur: 'Độ mờ',
+          lightingZone: 'Vùng chiếu sáng',
+          zoneFull: 'Toàn màn hình',
+          zoneLeft: 'Nửa trái',
+          zoneRight: 'Nửa phải',
+          zoneTop: 'Nửa trên',
+          zoneBottom: 'Nửa dưới',
+          zoneSoftbox: 'Đèn Softbox',
+          shortcutsTitle: 'Phím tắt & Mẹo',
+          scSpace: 'Trắng / Đen',
+          scHide: 'Ẩn / Hiện bảng',
+          scCycle: 'Đổi màu',
+          scPause: 'Tạm dừng màu',
+          scDrops: 'Giọt nước',
+          scFull: 'Toàn màn hình',
+          scBright: 'Độ sáng ±5%',
+          scTemp: 'Nhiệt độ ±200K',
+          scTheme: 'Sáng / Tối',
+          scReset: 'Đặt lại',
+          scLang: 'Ngôn ngữ',
+          scAbout: 'Giới thiệu',
+          scEsc: 'Tắt nhanh / Đóng',
+          selectLanguage: 'Chọn ngôn ngữ (36)',
+          searchLang: 'Tìm kiếm ngôn ngữ...',
+          aboutTitle: 'Giới thiệu NoirLight',
+          aboutDesc: 'Biến màn hình điện thoại, máy tính bảng hoặc máy tính thành đèn studio chuyên nghiệp với trung tâm điều khiển Liquid Glass lấy cảm hứng từ NoirFlash.',
+          authorLabel: 'Tác giả',
+          feat1Title: 'Đèn Studio Toàn Màn Hình',
+          feat1Desc: 'Trắng tinh khiết, đen OLED, nhiệt độ màu 2500K–10000K và 6 vùng chiếu sáng gồm Softbox.',
+          feat2Title: 'Giọt Nước & Đổi Màu',
+          feat2Desc: 'Hiệu ứng giọt nước 60fps cùng chế độ đổi màu liên tục 5 bảng màu, nhịp thở và khóa màu tức thì.',
+          feat3Title: 'Liquid Glass Tự Động',
+          feat3Desc: 'Tự động chuyển Sáng/Tối theo hệ thống, kính mờ sắc nét trên mọi nền ánh sáng.',
+          feat4Title: '36 Ngôn Ngữ & Ngoại Tuyến',
+          feat4Desc: 'Hỗ trợ đầy đủ 36 ngôn ngữ kèm bố cục RTL, chạy 100% ngoại tuyến trong 1 tệp duy nhất.',
+          allShortcuts: 'Tất cả phím tắt',
+          careNote: 'Lưu ý: Tránh nhìn trực tiếp vào màn hình ở độ sáng tối đa trong phòng tối quá lâu. Khi không sử dụng, chuyển về chế độ Đen (Space) để tiết kiệm pin và bảo vệ màn hình OLED.',
+          showOnStartup: 'Hiện giới thiệu khi mở ứng dụng',
+          close: 'Đóng',
+          toastReset: 'Đã đặt lại về mặc định',
+          toastThemeAuto: 'Giao diện: Tự động (Hệ thống)',
+          toastThemeLight: 'Giao diện: Sáng',
+          toastThemeDark: 'Giao diện: Tối',
+          toastColorApplied: 'Đã áp dụng màu vào chế độ Tùy chỉnh',
+          toastPaused: 'Đã tạm dừng đổi màu',
+          toastResumed: 'Đã tiếp tục đổi màu'
+        },
+        'zh-CN': { modeWhite: '纯白', modeBlack: '纯黑', modeCustom: '自定义', modeDrops: '水滴', modeCycle: '变色', quickOff: '快速关闭', brightness: '亮度', colorTemp: '色温', customColor: '自定义颜色', cycleSettings: '变色设置', cyclePalette: '调色板', palRainbow: '彩虹', palSunset: '日落', palOcean: '海洋', palPastel: '粉彩', palNeon: '霓虹', cycleTransition: '过渡效果', transSmooth: '平滑', transBreathe: '呼吸', cycleSpeed: '变色速度', cycleSaturation: '饱和度', pause: '暂停', resume: '继续', applyColor: '应用此颜色', lightingZone: '照明区域', zoneFull: '全屏', zoneSoftbox: '柔光箱', authorLabel: '作者', aboutTitle: '关于 NoirLight', close: '关闭', selectLanguage: '选择语言 (36)', searchLang: '搜索语言...' },
+        'zh-TW': { modeWhite: '純白', modeBlack: '純黑', modeCustom: '自訂', modeDrops: '水滴', modeCycle: '變色', quickOff: '快速關閉', brightness: '亮度', colorTemp: '色溫', customColor: '自訂顏色', cycleSettings: '變色設定', palRainbow: '彩虹', palSunset: '日落', palOcean: '海洋', palPastel: '粉彩', palNeon: '霓虹', transSmooth: '平滑', transBreathe: '呼吸', pause: '暫停', resume: '繼續', applyColor: '套用顏色', lightingZone: '照明區域', zoneFull: '全螢幕', zoneSoftbox: '柔光箱', authorLabel: '作者', aboutTitle: '關於 NoirLight', close: '關閉' },
+        ja: { modeWhite: 'ホワイト', modeBlack: 'ブラック', modeCustom: 'カスタム', modeDrops: '水滴', modeCycle: 'カラー循環', quickOff: 'クイック消灯', brightness: '明るさ', colorTemp: '色温度', customColor: 'カスタムカラー', cycleSettings: 'カラー循環設定', palRainbow: 'レインボー', palSunset: 'サンセット', palOcean: 'オーシャン', palPastel: 'パステル', palNeon: 'ネオン', transSmooth: 'スムーズ', transBreathe: '呼吸', pause: '一時停止', resume: '再開', applyColor: 'この色を適用', lightingZone: '照射エリア', zoneFull: '全画面', zoneSoftbox: 'ソフトボックス', authorLabel: '作者', aboutTitle: 'NoirLightについて', close: '閉じる' },
+        ko: { modeWhite: '화이트', modeBlack: '블랙', modeCustom: '사용자 지정', modeDrops: '물방울', modeCycle: '색상 순환', quickOff: '빠른 끄기', brightness: '밝기', colorTemp: '색온도', customColor: '사용자 색상', cycleSettings: '색상 순환 설정', palRainbow: '무지개', palSunset: '노을', palOcean: '바다', palPastel: '파스텔', palNeon: '네온', transSmooth: '부드럽게', transBreathe: '호흡', pause: '일시정지', resume: '재개', applyColor: '색상 적용', lightingZone: '조명 영역', zoneFull: '전체 화면', zoneSoftbox: '소프트박스', authorLabel: '제작자', aboutTitle: 'NoirLight 정보', close: '닫기' },
+        fr: { modeWhite: 'Blanc', modeBlack: 'Noir', modeCustom: 'Perso', modeDrops: 'Gouttes', modeCycle: 'Cycle', quickOff: 'Éteindre', brightness: 'Luminosité', colorTemp: 'Température', cycleSettings: 'Cycle de couleurs', palRainbow: 'Arc-en-ciel', palSunset: 'Coucher', palOcean: 'Océan', transSmooth: 'Fluide', transBreathe: 'Respiration', pause: 'Pause', resume: 'Reprendre', applyColor: 'Appliquer', lightingZone: 'Zone', zoneFull: 'Plein écran', authorLabel: 'Auteur', aboutTitle: 'À propos', close: 'Fermer' },
+        de: { modeWhite: 'Weiß', modeBlack: 'Schwarz', modeCustom: 'Eigene', modeDrops: 'Tropfen', modeCycle: 'Farbwechsel', quickOff: 'Aus', brightness: 'Helligkeit', colorTemp: 'Farbtemperatur', cycleSettings: 'Farbwechsel', palRainbow: 'Regenbogen', palSunset: 'Sonnenuntergang', palOcean: 'Ozean', transSmooth: 'Sanft', transBreathe: 'Atmen', pause: 'Pause', resume: 'Weiter', applyColor: 'Anwenden', lightingZone: 'Leuchtbereich', zoneFull: 'Vollbild', authorLabel: 'Autor', aboutTitle: 'Über NoirLight', close: 'Schließen' },
+        es: { modeWhite: 'Blanco', modeBlack: 'Negro', modeCustom: 'Color', modeDrops: 'Gotas', modeCycle: 'Ciclo', quickOff: 'Apagar', brightness: 'Brillo', colorTemp: 'Temperatura', cycleSettings: 'Ciclo de color', palRainbow: 'Arcoíris', palSunset: 'Atardecer', palOcean: 'Océano', transSmooth: 'Suave', transBreathe: 'Respirar', pause: 'Pausa', resume: 'Reanudar', applyColor: 'Aplicar', lightingZone: 'Zona de luz', zoneFull: 'Pantalla completa', authorLabel: 'Autor', aboutTitle: 'Acerca de NoirLight', close: 'Cerrar' },
+        pt: { modeWhite: 'Branco', modeBlack: 'Preto', modeCustom: 'Cor', modeDrops: 'Gotas', modeCycle: 'Ciclo', quickOff: 'Desligar', brightness: 'Brilho', colorTemp: 'Temperatura', palRainbow: 'Arco-íris', palSunset: 'Pôr do sol', palOcean: 'Oceano', transSmooth: 'Suave', transBreathe: 'Respirar', pause: 'Pausar', resume: 'Retomar', applyColor: 'Aplicar', authorLabel: 'Autor', close: 'Fechar' },
+        it: { modeWhite: 'Bianco', modeBlack: 'Nero', modeCustom: 'Colore', modeDrops: 'Gocce', modeCycle: 'Ciclo', quickOff: 'Spegni', brightness: 'Luminosità', colorTemp: 'Temperatura', palRainbow: 'Arcobaleno', palSunset: 'Tramonto', palOcean: 'Oceano', transSmooth: 'Fluido', transBreathe: 'Respiro', pause: 'Pausa', resume: 'Riprendi', applyColor: 'Applica', authorLabel: 'Autore', close: 'Chiudi' },
+        ru: { modeWhite: 'Белый', modeBlack: 'Чёрный', modeCustom: 'Цвет', modeDrops: 'Капли', modeCycle: 'Перелив', quickOff: 'Выкл', brightness: 'Яркость', colorTemp: 'Температура', palRainbow: 'Радуга', palSunset: 'Закат', palOcean: 'Океан', transSmooth: 'Плавно', transBreathe: 'Дыхание', pause: 'Пауза', resume: 'Продолжить', applyColor: 'Применить', authorLabel: 'Автор', close: 'Закрыть' },
+        ar: { modeWhite: 'أبيض', modeBlack: 'أسود', modeCustom: 'مخصص', modeDrops: 'قطرات', modeCycle: 'تغيير الألوان', quickOff: 'إطفاء', brightness: 'السطوع', colorTemp: 'حرارة اللون', palRainbow: 'قوس قزح', palSunset: 'غروب', palOcean: 'محيط', transSmooth: 'سلس', transBreathe: 'تنفس', pause: 'إيقاف', resume: 'استئناف', applyColor: 'تطبيق', lightingZone: 'منطقة الإضاءة', zoneFull: 'ملء الشاشة', authorLabel: 'المؤلف', aboutTitle: 'حول NoirLight', close: 'إغلاق' },
+        hi: { modeWhite: 'सफेद', modeBlack: 'काला', modeCustom: 'कस्टम', modeDrops: 'बूँदें', modeCycle: 'रंग चक्र', quickOff: 'बंद', brightness: 'चमक', colorTemp: 'रंग तापमान', pause: 'रोकें', resume: 'जारी रखें', authorLabel: 'लेखक', close: 'बंद करें' },
+        th: { modeWhite: 'ขาว', modeBlack: 'ดำ', modeCustom: 'กำหนดเอง', modeDrops: 'หยดน้ำ', modeCycle: 'เปลี่ยนสี', quickOff: 'ปิดด่วน', brightness: 'ความสว่าง', colorTemp: 'อุณหภูมิสี', palRainbow: 'สีรุ้ง', palSunset: 'พระอาทิตย์ตก', palOcean: 'มหาสมุทร', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', applyColor: 'ใช้สีนี้', authorLabel: 'ผู้สร้าง', close: 'ปิด' },
+        id: { modeWhite: 'Putih', modeBlack: 'Hitam', modeCustom: 'Kustom', modeDrops: 'Tetesan', modeCycle: 'Siklus Warna', quickOff: 'Matikan', brightness: 'Kecerahan', colorTemp: 'Suhu Warna', pause: 'Jeda', resume: 'Lanjut', applyColor: 'Terapkan', authorLabel: 'Pembuat', close: 'Tutup' },
+        ms: { modeWhite: 'Putih', modeBlack: 'Hitam', modeCustom: 'Tersuai', modeDrops: 'Titisan', modeCycle: 'Kitaran Warna', quickOff: 'Tutup', brightness: 'Kecerahan', authorLabel: 'Pengarang', close: 'Tutup' },
+        tl: { modeWhite: 'Puti', modeBlack: 'Itim', modeCustom: 'Pasadya', modeDrops: 'Patak', modeCycle: 'Kulay', quickOff: 'Patayin', brightness: 'Liwanag', authorLabel: 'May-akda', close: 'Isara' },
+        nl: { modeWhite: 'Wit', modeBlack: 'Zwart', modeCustom: 'Aangepast', modeDrops: 'Druppels', modeCycle: 'Kleurcyclus', quickOff: 'Uit', brightness: 'Helderheid', authorLabel: 'Auteur', close: 'Sluiten' },
+        pl: { modeWhite: 'Biały', modeBlack: 'Czarny', modeCustom: 'Własny', modeDrops: 'Krople', modeCycle: 'Zmiana kolorów', quickOff: 'Wyłącz', brightness: 'Jasność', authorLabel: 'Autor', close: 'Zamknij' },
+        tr: { modeWhite: 'Beyaz', modeBlack: 'Siyah', modeCustom: 'Özel', modeDrops: 'Damlalar', modeCycle: 'Renk Döngüsü', quickOff: 'Kapat', brightness: 'Parlaklık', authorLabel: 'Yazar', close: 'Kapat' },
+        uk: { modeWhite: 'Білий', modeBlack: 'Чорний', modeCustom: 'Колір', modeDrops: 'Краплі', modeCycle: 'Зміна кольорів', quickOff: 'Вимк', brightness: 'Яскравість', authorLabel: 'Автор', close: 'Закрити' },
+        sv: { modeWhite: 'Vit', modeBlack: 'Svart', modeCustom: 'Egen', modeDrops: 'Droppar', modeCycle: 'Färgcykel', quickOff: 'Av', brightness: 'Ljusstyrka', authorLabel: 'Författare', close: 'Stäng' },
+        no: { modeWhite: 'Hvit', modeBlack: 'Svart', modeCustom: 'Egen', modeDrops: 'Dråper', modeCycle: 'Fargesyklus', quickOff: 'Av', brightness: 'Lysstyrke', authorLabel: 'Forfatter', close: 'Lukk' },
+        da: { modeWhite: 'Hvid', modeBlack: 'Sort', modeCustom: 'Egen', modeDrops: 'Dråber', modeCycle: 'Farvecyklus', quickOff: 'Sluk', brightness: 'Lysstyrke', authorLabel: 'Forfatter', close: 'Luk' },
+        fi: { modeWhite: 'Valkoinen', modeBlack: 'Musta', modeCustom: 'Oma', modeDrops: 'Pisarat', modeCycle: 'Värisykli', quickOff: 'Pois', brightness: 'Kirkkaus', authorLabel: 'Tekijä', close: 'Sulje' },
+        cs: { modeWhite: 'Bílá', modeBlack: 'Černá', modeCustom: 'Vlastní', modeDrops: 'Kapky', modeCycle: 'Měnič barev', quickOff: 'Vypnout', brightness: 'Jas', authorLabel: 'Autor', close: 'Zavřít' },
+        el: { modeWhite: 'Λευκό', modeBlack: 'Μαύρο', modeCustom: 'Χρώμα', modeDrops: 'Σταγόνες', modeCycle: 'Κύκλος χρωμάτων', quickOff: 'Σβήσιμο', brightness: 'Φωτεινότητα', authorLabel: 'Δημιουργός', close: 'Κλείσιμο' },
+        he: { modeWhite: 'לבן', modeBlack: 'שחור', modeCustom: 'מותאם', modeDrops: 'טיפות', modeCycle: 'מחזור צבעים', quickOff: 'כיבוי', brightness: 'בהירות', authorLabel: 'יוצר', close: 'סגור' },
+        fa: { modeWhite: 'سفید', modeBlack: 'سیاه', modeCustom: 'سفارشی', modeDrops: 'قطرات', modeCycle: 'چرخه رنگ', quickOff: 'خاموش', brightness: 'روشنایی', authorLabel: 'سازنده', close: 'بستن' },
+        bn: { modeWhite: 'সাদা', modeBlack: 'কালো', modeCustom: 'কাস্টম', modeDrops: 'ফোঁটা', modeCycle: 'রঙ চক্র', quickOff: 'বন্ধ', brightness: 'উজ্জ্বলতা', authorLabel: 'লেখক', close: 'বন্ধ করুন' },
+        ur: { modeWhite: 'سفید', modeBlack: 'سیاہ', modeCustom: 'کسٹم', modeDrops: 'قطرے', modeCycle: 'رنگ چکر', quickOff: 'بند', brightness: 'چمک', authorLabel: 'مصنف', close: 'بند کریں' },
+        ro: { modeWhite: 'Alb', modeBlack: 'Negru', modeCustom: 'Culoare', modeDrops: 'Picături', modeCycle: 'Ciclu culori', quickOff: 'Oprit', brightness: 'Luminozitate', authorLabel: 'Autor', close: 'Închide' },
+        hu: { modeWhite: 'Fehér', modeBlack: 'Fekete', modeCustom: 'Egyéni', modeDrops: 'Cseppek', modeCycle: 'Színváltás', quickOff: 'Ki', brightness: 'Fényerő', authorLabel: 'Szerző', close: 'Bezárás' },
+        km: { modeWhite: 'ស', modeBlack: 'ខ្មៅ', modeCustom: 'ផ្ទាល់ខ្លួន', modeDrops: 'ដំណក់ទឹក', modeCycle: 'ប្តូរពណ៌', quickOff: 'បិទ', brightness: 'ពន្លឺ', authorLabel: 'អ្នកបង្កើត', close: 'បិទ' },
+        lo: { modeWhite: 'ຂາວ', modeBlack: 'ດຳ', modeCustom: 'ກຳນົດເອງ', modeDrops: 'ຢົດນ້ຳ', modeCycle: 'ປ່ຽນສີ', quickOff: 'ປິດ', brightness: 'ຄວາມສະຫວ່າງ', authorLabel: 'ຜູ້ສ້າງ', close: 'ປິດ' }
+      };
+
+      function t(key) {
+        const dict = TRANSLATIONS[state.lang] || EN_BASE;
+        return dict[key] || EN_BASE[key] || key;
+      }
+
+      /* =========================================
+         4. APPLICATION STATE
+         ========================================= */
+      const DEFAULTS = {
+        mode: 'white',       // 'white' | 'black' | 'custom' | 'drops' | 'cycle'
+        brightness: 100,     // 0..100
+        kelvin: 5600,        // 2500..10000
+        customColor: '#ffffff',
+        zone: 'full',        // 'full' | 'left' | 'right' | 'top' | 'bottom' | 'softbox'
+        themeMode: 'auto',   // 'auto' | 'light' | 'dark'
+        dropsStyle: 'mist',  // 'mist' | 'liquid' | 'aurora'
+        dropsSpeed: 1.0,
+        dropsCount: 7,
+        dropsBlur: 75,
+        cyclePalette: 'rainbow', // 'rainbow' | 'sunset' | 'ocean' | 'pastel' | 'neon'
+        cycleStyle: 'smooth',    // 'smooth' | 'breathe'
+        cycleSpeed: 1.0,         // 0.1..5.0
+        cycleSat: 85,            // 20..100
+        cyclePaused: false
+      };
+
+      function detectInitialLang() {
+        const saved = SafeStorage.get('nl_lang');
+        if (saved && LANGUAGES.some(l => l.code === saved)) return saved;
+        const nav = (navigator.language || 'vi').toLowerCase();
+        if (nav.startsWith('vi')) return 'vi';
+        if (nav === 'zh-tw' || nav === 'zh-hk') return 'zh-TW';
+        if (nav.startsWith('zh')) return 'zh-CN';
+        const match = LANGUAGES.find(l => nav.startsWith(l.code.toLowerCase()));
+        return match ? match.code : 'en';
+      }
+
+      const state = {
+        ...DEFAULTS,
+        lang: detectInitialLang(),
+        panelHidden: false,
+        cyclePhase: 0,           // continuous 0..1 phase
+        cycleBreathePhase: 0,
+        liveCycleHex: '#FF3B30',
+        showAboutOnStartup: SafeStorage.get('nl_about_startup') === '1'
+      };
+
+      // Restore saved theme
+      const savedTheme = SafeStorage.get('nl_theme');
+      if (savedTheme === 'auto' || savedTheme === 'light' || savedTheme === 'dark') {
+        state.themeMode = savedTheme;
+      }
+
+      /* =========================================
+         5. DOM ELEMENTS
+         ========================================= */
+      const elStage = document.getElementById('light-stage');
+      const elSurface = document.getElementById('light-surface');
+      const elCanvas = document.getElementById('drops-canvas');
+      const ctx = elCanvas.getContext('2d');
+      const elPanel = document.getElementById('control-center');
+      const elRestoreBtn = document.getElementById('restore-btn');
+      const elStatusDot = document.getElementById('status-dot');
+      const elToast = document.getElementById('toast');
+
+      const elBrightSlider = document.getElementById('brightness-slider');
+      const elBrightVal = document.getElementById('brightness-val');
+      const elKelvinSlider = document.getElementById('kelvin-slider');
+      const elKelvinVal = document.getElementById('kelvin-val');
+      const elCustomColor = document.getElementById('custom-color-input');
+      const elHexLabel = document.getElementById('hex-label');
+
+      const elDropsPanel = document.getElementById('drops-panel');
+      const elDropsSpeed = document.getElementById('drops-speed-slider');
+      const elDropsSpeedVal = document.getElementById('drops-speed-val');
+      const elDropsCount = document.getElementById('drops-count-slider');
+      const elDropsCountVal = document.getElementById('drops-count-val');
+      const elDropsBlur = document.getElementById('drops-blur-slider');
+      const elDropsBlurVal = document.getElementById('drops-blur-val');
+
+      const elCyclePanel = document.getElementById('cycle-panel');
+      const elCycleSpeed = document.getElementById('cycle-speed-slider');
+      const elCycleSpeedVal = document.getElementById('cycle-speed-val');
+      const elCycleSat = document.getElementById('cycle-sat-slider');
+      const elCycleSatVal = document.getElementById('cycle-sat-val');
+      const elCycleSwatch = document.getElementById('cycle-live-swatch');
+      const elCycleHex = document.getElementById('cycle-live-hex');
+      const elBtnCyclePause = document.getElementById('btn-cycle-pause');
+      const elBtnCycleApply = document.getElementById('btn-cycle-apply');
+
+      const elLangModal = document.getElementById('lang-modal');
+      const elLangSearch = document.getElementById('lang-search');
+      const elLangList = document.getElementById('lang-list');
+      const elLangCodeLabel = document.getElementById('lang-code-label');
+
+      const elAboutModal = document.getElementById('about-modal');
+      const elChkStartup = document.getElementById('chk-about-startup');
+      const elThemeIcon = document.getElementById('theme-icon');
+      const elMetaTheme = document.getElementById('meta-theme-color');
+
+      /* =========================================
+         6. COLOR MATH HELPERS
+         ========================================= */
+      function kelvinToRGB(k) {
+        const temp = k / 100;
+        let r, g, b;
+        if (temp <= 66) {
+          r = 255;
+          g = 99.4708025861 * Math.log(temp) - 161.1195681661;
+          b = temp <= 19 ? 0 : 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
+        } else {
+          r = 329.698727446 * Math.pow(temp - 60, -0.1332047592);
+          g = 288.1221695283 * Math.pow(temp - 60, -0.0755148492);
+          b = 255;
+        }
+        return [
+          Math.max(0, Math.min(255, Math.round(r))),
+          Math.max(0, Math.min(255, Math.round(g))),
+          Math.max(0, Math.min(255, Math.round(b)))
+        ];
+      }
+
+      function hexToRGB(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rgbToHex(r, g, b) {
+        const toH = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+        return ('#' + toH(r) + toH(g) + toH(b)).toUpperCase();
+      }
+
+      function hslToRGB(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = Math.max(0, Math.min(100, s)) / 100;
+        l = Math.max(0, Math.min(100, l)) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+      }
+
+      function lerp(a, b, tVal) {
+        return a + (b - a) * tVal;
+      }
+
+      // 5 Studio Color Cycle Palettes (continuous cyclic interpolation)
+      const CYCLE_PALETTES = {
+        sunset: [
+          [255, 138, 0],   // deep amber
+          [255, 94, 77],   // coral
+          [255, 64, 129],  // rose
+          [213, 0, 249],   // magenta
+          [124, 77, 255]   // twilight violet
+        ],
+        ocean: [
+          [0, 245, 212],   // aqua
+          [0, 210, 255],   // cyan
+          [0, 145, 234],   // cerulean
+          [41, 98, 255],   // deep cobalt
+          [98, 0, 234],    // indigo
+          [0, 191, 165]    // teal
+        ],
+        pastel: [
+          [255, 182, 193], // blush pink
+          [212, 181, 255], // lavender
+          [167, 216, 255], // baby blue
+          [168, 245, 214], // mint
+          [255, 214, 179]  // warm peach
+        ],
+        neon: [
+          [255, 0, 204],   // electric magenta
+          [255, 42, 133],  // hot pink
+          [138, 43, 226],  // ultraviolet
+          [0, 240, 255],   // cyan
+          [166, 255, 0]    // electric lime
+        ]
+      };
+
+      function getCycleColorRGB(phase, palette, satPct) {
+        if (palette === 'rainbow') {
+          return hslToRGB(phase * 360, satPct, 52);
+        }
+        const stops = CYCLE_PALETTES[palette] || CYCLE_PALETTES.sunset;
+        const n = stops.length;
+        const scaled = ((phase % 1) + 1) % 1 * n;
+        const idx = Math.floor(scaled);
+        const frac = scaled - idx;
+        // Smooth cosine easing between stops
+        const smoothFrac = (1 - Math.cos(frac * Math.PI)) / 2;
+        const c1 = stops[idx % n];
+        const c2 = stops[(idx + 1) % n];
+        let r = lerp(c1[0], c2[0], smoothFrac);
+        let g = lerp(c1[1], c2[1], smoothFrac);
+        let b = lerp(c1[2], c2[2], smoothFrac);
+
+        // Apply saturation adjustment relative to luminance
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const satFactor = palette === 'pastel' ? (satPct / 100) * 0.85 : (satPct / 100);
+        r = lum + (r - lum) * satFactor;
+        g = lum + (g - lum) * satFactor;
+        b = lum + (b - lum) * satFactor;
+        return [
+          Math.max(0, Math.min(255, Math.round(r))),
+          Math.max(0, Math.min(255, Math.round(g))),
+          Math.max(0, Math.min(255, Math.round(b)))
+        ];
+      }
+
+      /* =========================================
+         7. TOAST HELPER
+         ========================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 2000);
+      }
+
+      /* =========================================
+         8. THEME ENGINE (Auto System Dark/Light)
+         ========================================= */
+      const mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme() {
+        let resolved = state.themeMode;
+        if (resolved === 'auto') {
+          resolved = (mediaDark && mediaDark.matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        if (elMetaTheme) {
+          elMetaTheme.setAttribute('content', resolved === 'dark' ? '#0a0a0c' : '#f6f6fa');
+        }
+        // Update theme button icon
+        if (state.themeMode === 'auto') {
+          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>';
+        } else if (state.themeMode === 'light') {
+          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+        } else {
+          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+      }
+
+      if (mediaDark) {
+        const onMediaChange = () => { if (state.themeMode === 'auto') applyTheme(); };
+        if (mediaDark.addEventListener) mediaDark.addEventListener('change', onMediaChange);
+        else if (mediaDark.addListener) mediaDark.addListener(onMediaChange);
+      }
+
+      /* =========================================
+         9. LIQUID DROPS ENGINE (Normalized 0..1)
+         ========================================= */
+      let drops = [];
+      const pointer = { x: 0.5, y: 0.5, active: false };
+
+      function syncDropsCount() {
+        const target = state.dropsCount;
+        while (drops.length < target) {
+          drops.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.0016,
+            vy: (Math.random() - 0.5) * 0.0016,
+            r: 0.14 + Math.random() * 0.22,
+            phase: Math.random() * Math.PI * 2,
+            hueShift: (Math.random() - 0.5) * 50
+          });
+        }
+        if (drops.length > target) drops.length = target;
+      }
+
+      function renderDropsFrame(dt) {
+        // Real-time bounding box sync fixes Softbox & half-screen transitions completely
+        const rect = elSurface.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (elCanvas.width !== w || elCanvas.height !== h) {
+          elCanvas.width = w;
+          elCanvas.height = h;
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#08080a';
+        ctx.fillRect(0, 0, w, h);
+
+        const brightFactor = state.brightness / 100;
+        if (brightFactor <= 0.001) return;
+
+        const baseRGB = kelvinToRGB(state.kelvin);
+        const minDim = Math.min(w, h);
+        const speedMul = state.dropsSpeed * (dt * 60);
+        const blurRatio = state.dropsBlur / 100;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          d.phase += 0.012 * speedMul;
+          d.x += d.vx * speedMul;
+          d.y += d.vy * speedMul;
+
+          // Gentle pointer attraction
+          if (pointer.active) {
+            const dx = pointer.x - d.x;
+            const dy = pointer.y - d.y;
+            const dist = Math.hypot(dx, dy) + 0.05;
+            if (dist < 0.45) {
+              d.vx += (dx / dist) * 0.00004 * speedMul;
+              d.vy += (dy / dist) * 0.00004 * speedMul;
+            }
+          }
+
+          // Soft velocity clamp & bounce
+          const maxV = 0.0028;
+          d.vx = Math.max(-maxV, Math.min(maxV, d.vx));
+          d.vy = Math.max(-maxV, Math.min(maxV, d.vy));
+          if (d.x < -0.15 || d.x > 1.15) d.vx *= -1;
+          if (d.y < -0.15 || d.y > 1.15) d.vy *= -1;
+
+          const cx = d.x * w;
+          const cy = d.y * h;
+          const pulse = 1 + Math.sin(d.phase) * 0.08;
+          const radius = d.r * minDim * pulse * (state.dropsStyle === 'liquid' ? 0.55 : 1.15);
+
+          let r = baseRGB[0], g = baseRGB[1], b = baseRGB[2];
+          if (state.dropsStyle === 'aurora') {
+            const aur = hslToRGB((200 + d.hueShift + Math.sin(d.phase * 0.5) * 60 + 360) % 360, 72, 58);
+            r = Math.round(lerp(r, aur[0], 0.72));
+            g = Math.round(lerp(g, aur[1], 0.72));
+            b = Math.round(lerp(b, aur[2], 0.72));
+          }
+
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(2, radius));
+          if (state.dropsStyle === 'liquid') {
+            const edgeStop = Math.max(0.25, 0.88 - blurRatio * 0.55);
+            grad.addColorStop(0, `rgba(${r},${g},${b},${0.88 * brightFactor})`);
+            grad.addColorStop(edgeStop, `rgba(${r},${g},${b},${0.45 * brightFactor})`);
+            grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          } else {
+            const coreAlpha = (state.dropsStyle === 'mist' ? 0.42 : 0.52) * brightFactor;
+            const midStop = 0.25 + blurRatio * 0.35;
+            grad.addColorStop(0, `rgba(${r},${g},${b},${coreAlpha})`);
+            grad.addColorStop(midStop, `rgba(${r},${g},${b},${coreAlpha * 0.48})`);
+            grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(2, radius), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      /* =========================================
+         10. COLOR CYCLE RENDERER + UNIFIED RAF LOOP
+         ========================================= */
+      let rafId = null;
+      let lastTime = 0;
+
+      function applyCycleColorToSurface() {
+        const [r, g, b] = getCycleColorRGB(state.cyclePhase, state.cyclePalette, state.cycleSat);
+        let lumScale = state.brightness / 100;
+        if (state.cycleStyle === 'breathe') {
+          const wave = 0.58 + 0.42 * (0.5 + 0.5 * Math.sin(state.cycleBreathePhase));
+          lumScale *= wave;
+        }
+        const sr = Math.round(r * lumScale);
+        const sg = Math.round(g * lumScale);
+        const sb = Math.round(b * lumScale);
+        const cssRgb = `rgb(${sr}, ${sg}, ${sb})`;
+        elSurface.style.backgroundColor = cssRgb;
+
+        if (state.zone === 'softbox') {
+          elSurface.style.boxShadow = `0 0 70px rgba(${sr}, ${sg}, ${sb}, 0.45)`;
+        } else {
+          elSurface.style.boxShadow = 'none';
+        }
+
+        // Update live preview swatch & hex (unscaled hue or scaled? show pure vivid hex for picking)
+        const hex = rgbToHex(r, g, b);
+        state.liveCycleHex = hex;
+        elCycleSwatch.style.backgroundColor = hex;
+        elCycleHex.textContent = hex;
+      }
+
+      function animationLoop(now) {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (state.mode === 'drops') {
+          renderDropsFrame(dt);
+          rafId = requestAnimationFrame(animationLoop);
+        } else if (state.mode === 'cycle') {
+          if (!state.cyclePaused) {
+            state.cyclePhase = (state.cyclePhase + dt * 0.085 * state.cycleSpeed) % 1;
+            state.cycleBreathePhase += dt * 2.1 * Math.max(0.4, state.cycleSpeed * 0.75);
+            applyCycleColorToSurface();
+            rafId = requestAnimationFrame(animationLoop);
+          } else {
+            rafId = null;
+          }
+        } else {
+          rafId = null;
+        }
+      }
+
+      function ensureAnimLoop() {
+        const needsLoop = (state.mode === 'drops') || (state.mode === 'cycle' && !state.cyclePaused);
+        if (needsLoop && !rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(animationLoop);
+        } else if (!needsLoop && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      /* =========================================
+         11. RENDER LIGHT & UI SYNC
+         ========================================= */
+      function renderLight() {
+        // Lighting Zone Class
+        elSurface.className = 'zone-' + state.zone;
+
+        // Canvas visibility
+        if (state.mode === 'drops') {
+          elCanvas.classList.add('active');
+          // CRITICAL: Always deep obsidian background so Softbox NEVER shows white L-shaped corners
+          elSurface.style.backgroundColor = '#08080a';
+          elSurface.style.boxShadow = state.zone === 'softbox' ? '0 0 60px rgba(255,255,255,0.12)' : 'none';
+          syncDropsCount();
+          ensureAnimLoop();
+        } else if (state.mode === 'cycle') {
+          elCanvas.classList.remove('active');
+          applyCycleColorToSurface();
+          ensureAnimLoop();
+        } else {
+          elCanvas.classList.remove('active');
+          ensureAnimLoop();
+
+          let rgb = [255, 255, 255];
+          if (state.mode === 'black') {
+            rgb = [0, 0, 0];
+          } else if (state.mode === 'white') {
+            rgb = kelvinToRGB(state.kelvin);
+          } else if (state.mode === 'custom') {
+            rgb = hexToRGB(state.customColor);
+          }
+
+          const scale = state.mode === 'black' ? 0 : (state.brightness / 100);
+          const sr = Math.round(rgb[0] * scale);
+          const sg = Math.round(rgb[1] * scale);
+          const sb = Math.round(rgb[2] * scale);
+          elSurface.style.backgroundColor = `rgb(${sr}, ${sg}, ${sb})`;
+          elSurface.style.boxShadow = (state.zone === 'softbox' && scale > 0)
+            ? `0 0 64px rgba(${sr}, ${sg}, ${sb}, 0.32)`
+            : 'none';
+        }
+
+        // Status dot
+        const isOff = state.mode === 'black' || state.brightness === 0;
+        elStatusDot.classList.toggle('off', isOff);
+      }
+
+      function syncUI() {
+        // Mode buttons
+        document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === state.mode);
+        });
+
+        // Sub-panels
+        elDropsPanel.classList.toggle('open', state.mode === 'drops');
+        elCyclePanel.classList.toggle('open', state.mode === 'cycle');
+
+        // Sliders
+        elBrightSlider.value = state.brightness;
+        elBrightVal.textContent = state.brightness + '%';
+        elKelvinSlider.value = state.kelvin;
+        elKelvinVal.textContent = state.kelvin + 'K';
+        elCustomColor.value = state.customColor;
+        elHexLabel.textContent = state.customColor.toUpperCase();
+
+        // Drops controls
+        elDropsSpeed.value = state.dropsSpeed;
+        elDropsSpeedVal.textContent = state.dropsSpeed.toFixed(1) + 'x';
+        elDropsCount.value = state.dropsCount;
+        elDropsCountVal.textContent = state.dropsCount;
+        elDropsBlur.value = state.dropsBlur;
+        elDropsBlurVal.textContent = state.dropsBlur + '%';
+        document.querySelectorAll('#drops-style-group .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.dstyle === state.dropsStyle);
+        });
+
+        // Cycle controls
+        elCycleSpeed.value = state.cycleSpeed;
+        elCycleSpeedVal.textContent = state.cycleSpeed.toFixed(1) + 'x';
+        elCycleSat.value = state.cycleSat;
+        elCycleSatVal.textContent = state.cycleSat + '%';
+        document.querySelectorAll('#cycle-palette-group .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.palette === state.cyclePalette);
+        });
+        document.querySelectorAll('#cycle-style-group .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.cstyle === state.cycleStyle);
+        });
+        elBtnCyclePause.textContent = state.cyclePaused ? t('resume') : t('pause');
+
+        // Zones
+        document.querySelectorAll('#zone-group .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.zone === state.zone);
+        });
+
+        renderLight();
+      }
+
+      /* =========================================
+         12. I18N RENDER & LANGUAGE MODAL
+         ========================================= */
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = RTL_LANGS.has(state.lang) ? 'rtl' : 'ltr';
+        elLangCodeLabel.textContent = state.lang.split('-')[0].toUpperCase();
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+        elBtnCyclePause.textContent = state.cyclePaused ? t('resume') : t('pause');
+      }
+
+      function renderLangList(filter = '') {
+        const q = filter.trim().toLowerCase();
+        elLangList.innerHTML = '';
+        LANGUAGES.forEach(item => {
+          if (q && !item.native.toLowerCase().includes(q) && !item.en.toLowerCase().includes(q) && !item.code.toLowerCase().includes(q)) {
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lang-item' + (item.code === state.lang ? ' active' : '');
+          btn.innerHTML = `<span class="lang-native">${item.native}</span><span class="lang-sub">${item.en} · ${item.code.toUpperCase()}</span>`;
+          btn.addEventListener('click', () => {
+            state.lang = item.code;
+            SafeStorage.set('nl_lang', item.code);
+            applyLanguage();
+            closeModals();
+          });
+          elLangList.appendChild(btn);
+        });
+      }
+
+      /* =========================================
+         13. PANEL & MODAL VISIBILITY
+         ========================================= */
+      function setPanelHidden(hidden) {
+        state.panelHidden = hidden;
+        elPanel.classList.toggle('hidden', hidden);
+        elRestoreBtn.classList.toggle('visible', hidden);
+      }
+
+      function openModal(modalEl) {
+        closeModals();
+        modalEl.classList.add('open');
+        if (modalEl === elLangModal) {
+          elLangSearch.value = '';
+          renderLangList('');
+          setTimeout(() => elLangSearch.focus(), 60);
+        }
+      }
+
+      function closeModals() {
+        elLangModal.classList.remove('open');
+        elAboutModal.classList.remove('open');
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        } catch (_) {}
+      }
+
+      function resetToDefaults() {
+        const keepLang = state.lang;
+        Object.assign(state, DEFAULTS, { lang: keepLang, cyclePhase: 0, cycleBreathePhase: 0 });
+        SafeStorage.set('nl_theme', 'auto');
+        applyTheme();
+        syncUI();
+        const btn = document.getElementById('btn-reset');
+        btn.classList.remove('spinning');
+        void btn.offsetWidth;
+        btn.classList.add('spinning');
+        showToast(t('toastReset'));
+      }
+
+      /* =========================================
+         14. EVENT LISTENERS
+         ========================================= */
+      // Click/tap background to toggle panel
+      elStage.addEventListener('click', () => {
+        setPanelHidden(!state.panelHidden);
+      });
+
+      elRestoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPanelHidden(false);
+      });
+
+      // Pointer tracking for Liquid Drops
+      const updatePointer = (clientX, clientY) => {
+        const r = elSurface.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          pointer.x = (clientX - r.left) / r.width;
+          pointer.y = (clientY - r.top) / r.height;
+          pointer.active = true;
+        }
+      };
+      window.addEventListener('mousemove', e => { if (state.mode === 'drops') updatePointer(e.clientX, e.clientY); });
+      window.addEventListener('mouseleave', () => { pointer.active = false; });
+      window.addEventListener('touchmove', e => {
+        if (state.mode === 'drops' && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { pointer.active = false; });
+
+      // Mode buttons
+      document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          if (state.mode !== 'black' && state.brightness === 0) state.brightness = 100;
+          syncUI();
+        });
+      });
+
+      document.getElementById('btn-quick-off').addEventListener('click', () => {
+        state.mode = 'black';
+        syncUI();
+      });
+
+      // Core sliders
+      elBrightSlider.addEventListener('input', e => {
+        state.brightness = Number(e.target.value);
+        elBrightVal.textContent = state.brightness + '%';
+        renderLight();
+      });
+
+      elKelvinSlider.addEventListener('input', e => {
+        state.kelvin = Number(e.target.value);
+        elKelvinVal.textContent = state.kelvin + 'K';
+        if (state.mode !== 'drops') state.mode = 'white';
+        syncUI();
+      });
+
+      elCustomColor.addEventListener('input', e => {
+        state.customColor = e.target.value;
+        state.mode = 'custom';
+        syncUI();
+      });
+
+      // Studio presets
+      document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          if (p === 'pure') { state.mode = 'custom'; state.customColor = '#ffffff'; state.brightness = 100; }
+          else if (p === 'warm') { state.mode = 'white'; state.kelvin = 3200; state.brightness = 100; }
+          else if (p === 'daylight') { state.mode = 'white'; state.kelvin = 5600; state.brightness = 100; }
+          else if (p === 'cool') { state.mode = 'white'; state.kelvin = 7500; state.brightness = 100; }
+          else if (p === 'peach') { state.mode = 'custom'; state.customColor = '#ffd1c1'; state.brightness = 100; }
+          else if (p === 'oled') { state.mode = 'black'; }
+          syncUI();
+        });
+      });
+
+      // Color Cycle controls
+      document.querySelectorAll('#cycle-palette-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cyclePalette = btn.dataset.palette;
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('#cycle-style-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cycleStyle = btn.dataset.cstyle;
+          syncUI();
+        });
+      });
+
+      elCycleSpeed.addEventListener('input', e => {
+        state.cycleSpeed = parseFloat(e.target.value);
+        elCycleSpeedVal.textContent = state.cycleSpeed.toFixed(1) + 'x';
+      });
+
+      elCycleSat.addEventListener('input', e => {
+        state.cycleSat = Number(e.target.value);
+        elCycleSatVal.textContent = state.cycleSat + '%';
+        if (state.mode === 'cycle') applyCycleColorToSurface();
+      });
+
+      elBtnCyclePause.addEventListener('click', () => {
+        state.cyclePaused = !state.cyclePaused;
+        syncUI();
+        showToast(state.cyclePaused ? t('toastPaused') : t('toastResumed'));
+      });
+
+      elBtnCycleApply.addEventListener('click', () => {
+        state.customColor = state.liveCycleHex.toLowerCase();
+        state.mode = 'custom';
+        syncUI();
+        showToast(t('toastColorApplied') + ' (' + state.liveCycleHex + ')');
+      });
+
+      // Liquid Drops controls
+      document.querySelectorAll('#drops-style-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dropsStyle = btn.dataset.dstyle;
+          syncUI();
+        });
+      });
+
+      elDropsSpeed.addEventListener('input', e => {
+        state.dropsSpeed = parseFloat(e.target.value);
+        elDropsSpeedVal.textContent = state.dropsSpeed.toFixed(1) + 'x';
+      });
+
+      elDropsCount.addEventListener('input', e => {
+        state.dropsCount = Number(e.target.value);
+        elDropsCountVal.textContent = state.dropsCount;
+        syncDropsCount();
+      });
+
+      elDropsBlur.addEventListener('input', e => {
+        state.dropsBlur = Number(e.target.value);
+        elDropsBlurVal.textContent = state.dropsBlur + '%';
+      });
+
+      // Lighting Zones
+      document.querySelectorAll('#zone-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.zone = btn.dataset.zone;
+          syncUI();
+        });
+      });
+
+      // Header Buttons
+      document.getElementById('btn-about').addEventListener('click', () => openModal(elAboutModal));
+      document.getElementById('btn-lang').addEventListener('click', () => openModal(elLangModal));
+      document.getElementById('btn-reset').addEventListener('click', resetToDefaults);
+      document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btn-hide').addEventListener('click', () => setPanelHidden(true));
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const order = ['auto', 'light', 'dark'];
+        state.themeMode = order[(order.indexOf(state.themeMode) + 1) % order.length];
+        SafeStorage.set('nl_theme', state.themeMode);
+        applyTheme();
+        const msg = state.themeMode === 'auto' ? t('toastThemeAuto') : (state.themeMode === 'light' ? t('toastThemeLight') : t('toastThemeDark'));
+        showToast(msg);
+      });
+
+      // Modal Close Handlers
+      document.getElementById('btn-close-lang').addEventListener('click', closeModals);
+      document.getElementById('btn-close-about').addEventListener('click', closeModals);
+      document.getElementById('btn-about-ok').addEventListener('click', closeModals);
+      elLangModal.addEventListener('click', e => { if (e.target === elLangModal) closeModals(); });
+      elAboutModal.addEventListener('click', e => { if (e.target === elAboutModal) closeModals(); });
+      elLangSearch.addEventListener('input', e => renderLangList(e.target.value));
+
+      elChkStartup.checked = state.showAboutOnStartup;
+      elChkStartup.addEventListener('change', e => {
+        state.showAboutOnStartup = e.target.checked;
+        SafeStorage.set('nl_about_startup', e.target.checked ? '1' : '0');
+      });
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+          if (e.key === 'Escape') closeModals();
+          return;
+        }
+        const k = e.key.toLowerCase();
+        if (k === 'escape') {
+          if (elLangModal.classList.contains('open') || elAboutModal.classList.contains('open')) {
+            closeModals();
+          } else {
+            state.mode = 'black';
+            syncUI();
+          }
+          return;
+        }
+        if (elLangModal.classList.contains('open') || elAboutModal.classList.contains('open')) return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.mode = (state.mode === 'black') ? 'white' : 'black';
+          syncUI();
+        } else if (k === 'h') {
+          setPanelHidden(!state.panelHidden);
+        } else if (k === 'f') {
+          toggleFullscreen();
+        } else if (k === 'd') {
+          state.mode = 'drops';
+          syncUI();
+        } else if (k === 'c') {
+          state.mode = 'cycle';
+          syncUI();
+        } else if (k === 'p' && state.mode === 'cycle') {
+          state.cyclePaused = !state.cyclePaused;
+          syncUI();
+          showToast(state.cyclePaused ? t('toastPaused') : t('toastResumed'));
+        } else if (k === 't') {
+          document.getElementById('btn-theme').click();
+        } else if (k === 'r') {
+          resetToDefaults();
+        } else if (k === 'l') {
+          openModal(elLangModal);
+        } else if (k === 'i') {
+          openModal(elAboutModal);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.brightness = Math.min(100, state.brightness + 5);
+          syncUI();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.brightness = Math.max(0, state.brightness - 5);
+          syncUI();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          state.kelvin = Math.min(10000, state.kelvin + 200);
+          if (state.mode !== 'drops') state.mode = 'white';
+          syncUI();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          state.kelvin = Math.max(2500, state.kelvin - 200);
+          if (state.mode !== 'drops') state.mode = 'white';
+          syncUI();
+        }
+      });
+
+      /* =========================================
+         15. INITIALIZE
+         ========================================= */
+      generateAppleTouchIcon();
+      applyTheme();
+      applyLanguage();
+      syncDropsCount();
+      syncUI();
+      if (state.showAboutOnStartup) {
+        openModal(elAboutModal);
+      }
+    })();
+  </script>
+</body>
+</html>
