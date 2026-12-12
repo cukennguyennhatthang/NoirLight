@@ -273,7 +273,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      min-width: 0;
+      flex-shrink: 0;
     }
 
     .brand-logo {
@@ -303,14 +303,12 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -659,6 +657,60 @@
       gap: 6px;
     }
 
+    /* 5-Button Quick Utility Dock */
+    .utility-dock {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .utility-btn {
+      min-height: 50px;
+      padding: 6px 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      min-width: 0;
+    }
+    .utility-btn:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .utility-btn:active {
+      transform: scale(0.94);
+    }
+    .utility-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .utility-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .utility-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
     /* Compact Shortcuts Footer inside Panel */
     .shortcuts-mini {
       display: grid;
@@ -971,6 +1023,135 @@
     .primary-btn:hover { opacity: 0.9; }
     .primary-btn:active { transform: scale(0.96); }
 
+    /* Feedback Modal Styles */
+    .email-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+    }
+    .email-dest {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .email-dest svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+    .fb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fb-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .glass-input,
+    .glass-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .glass-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .glass-input:focus,
+    .glass-textarea:focus {
+      border-color: var(--glass-border-strong);
+      background: var(--glass-surface-hover);
+    }
+    .star-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .star-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition-fast), color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .star-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+    .star-btn:hover,
+    .star-btn.active {
+      color: #ffd60a;
+      background: rgba(255, 214, 10, 0.14);
+      border-color: rgba(255, 214, 10, 0.42);
+      transform: translateY(-1px) scale(1.06);
+    }
+    .secondary-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+    }
+    .secondary-btn:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .secondary-btn:active { transform: scale(0.96); }
+    .fb-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .shake {
+      animation: shakeX 0.34s ease;
+      border-color: var(--danger-border) !important;
+    }
+
     /* ========================
        5. TOAST NOTIFICATION
        ======================== */
@@ -1064,19 +1245,6 @@
         </div>
 
         <div class="header-actions">
-          <button id="btn-about" class="icon-btn" type="button" title="About (I)" aria-label="About">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </button>
-          <button id="btn-theme" class="icon-btn" type="button" title="Theme (T)" aria-label="Theme">
-            <span id="theme-icon"></span>
-          </button>
-          <button id="btn-lang" class="icon-btn" type="button" title="Language (L)" aria-label="Language">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span id="lang-code-label">VI</span>
-          </button>
-          <button id="btn-reset" class="icon-btn" type="button" title="Reset (R)" aria-label="Reset">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-          </button>
           <button id="btn-fullscreen" class="icon-btn" type="button" title="Fullscreen (F)" aria-label="Fullscreen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
@@ -1243,6 +1411,30 @@
         </div>
       </div>
 
+      <!-- 5-Button Quick Utility Dock -->
+      <div class="utility-dock" aria-label="Quick Utilities">
+        <button id="btn-theme" class="utility-btn" type="button" title="Theme (T)" aria-label="Theme">
+          <span id="theme-icon" class="utility-icon-wrap"></span>
+          <span id="theme-label" class="utility-label">Tự động</span>
+        </button>
+        <button id="btn-lang" class="utility-btn" type="button" title="Language (L)" aria-label="Language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-code-label" class="utility-label">VI</span>
+        </button>
+        <button id="btn-reset" class="utility-btn" type="button" title="Reset (R)" aria-label="Reset">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="utility-label" data-i18n="utilReset">Đặt lại</span>
+        </button>
+        <button id="btn-feedback" class="utility-btn" type="button" title="Feedback (B)" aria-label="Feedback">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="utility-label" data-i18n="utilFeedback">Góp ý</span>
+        </button>
+        <button id="btn-about" class="utility-btn" type="button" title="About (I)" aria-label="About">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="utility-label" data-i18n="utilAbout">Giới thiệu</span>
+        </button>
+      </div>
+
       <!-- Quick Shortcuts Hint -->
       <div class="cc-card">
         <div class="section-title">
@@ -1308,7 +1500,7 @@
           </svg>
           <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em;">NoirLight</div>
           <div class="about-badges">
-            <span class="badge">v2.4</span>
+            <span class="badge">v2.5.1</span>
             <span class="badge">100% Offline</span>
             <span class="badge">Single-File HTML</span>
           </div>
@@ -1328,6 +1520,10 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
               <span>@nnt.nw</span>
             </a>
+            <button id="btn-about-feedback" class="social-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span data-i18n="aboutFeedbackBtn">Góp ý</span>
+            </button>
             <a class="social-btn" href="https://github.com/cukennguyennhatthang/NoirLight" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               <span>GitHub</span>
@@ -1371,6 +1567,7 @@
             <div class="shortcut-item"><kbd>R</kbd><span data-i18n="scReset">Đặt lại</span></div>
             <div class="shortcut-item"><kbd>L</kbd><span data-i18n="scLang">Ngôn ngữ</span></div>
             <div class="shortcut-item"><kbd>I</kbd><span data-i18n="scAbout">Giới thiệu</span></div>
+            <div class="shortcut-item"><kbd>B</kbd><span data-i18n="scFeedback">Phản hồi</span></div>
             <div class="shortcut-item"><kbd>Esc</kbd><span data-i18n="scEsc">Tắt nhanh / Đóng</span></div>
           </div>
         </div>
@@ -1386,6 +1583,80 @@
           <span data-i18n="showOnStartup">Hiện giới thiệu khi mở ứng dụng</span>
         </label>
         <button id="btn-about-ok" class="primary-btn" type="button" data-i18n="close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4C. FEEDBACK MODAL (Email to noirsuite@hotmail.com) -->
+  <div id="feedback-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <h2 id="feedback-modal-title" class="modal-title" data-i18n="feedbackTitle">Gửi phản hồi</h2>
+        </div>
+        <button id="btn-close-feedback" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Email destination banner -->
+        <div class="email-banner">
+          <div class="email-dest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+            <span>noirsuite@hotmail.com</span>
+          </div>
+          <button id="btn-copy-email" class="mini-btn" type="button" data-i18n="fbCopyEmail">Sao chép Email</button>
+        </div>
+
+        <!-- Category selector -->
+        <div class="fb-field">
+          <span class="fb-label" data-i18n="fbCategory">Phân loại</span>
+          <div class="pill-group" id="fb-category-group">
+            <button class="pill-btn active" data-cat="bug" type="button" data-i18n="fbCatBug">Báo lỗi</button>
+            <button class="pill-btn" data-cat="feature" type="button" data-i18n="fbCatFeature">Đề xuất tính năng</button>
+            <button class="pill-btn" data-cat="ui" type="button" data-i18n="fbCatUI">Giao diện</button>
+            <button class="pill-btn" data-cat="other" type="button" data-i18n="fbCatOther">Khác</button>
+          </div>
+        </div>
+
+        <!-- 5-Star Rating -->
+        <div class="fb-field">
+          <span class="fb-label" data-i18n="fbRating">Đánh giá trải nghiệm (tùy chọn)</span>
+          <div class="star-rating" id="fb-stars" role="radiogroup" aria-label="Rating">
+            <button class="star-btn" data-star="1" type="button" aria-label="1 star"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <button class="star-btn" data-star="2" type="button" aria-label="2 stars"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <button class="star-btn" data-star="3" type="button" aria-label="3 stars"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <button class="star-btn" data-star="4" type="button" aria-label="4 stars"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <button class="star-btn" data-star="5" type="button" aria-label="5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Subject -->
+        <div class="fb-field">
+          <label class="fb-label" for="fb-subject" data-i18n="fbSubject">Tiêu đề</label>
+          <input id="fb-subject" class="glass-input" type="text" placeholder="Ví dụ: Góp ý tính năng mới..." data-i18n-placeholder="fbSubjectPlaceholder" />
+        </div>
+
+        <!-- Message -->
+        <div class="fb-field">
+          <label class="fb-label" for="fb-message" data-i18n="fbMessage">Nội dung phản hồi</label>
+          <textarea id="fb-message" class="glass-textarea" placeholder="Nhập góp ý, báo lỗi hoặc đề xuất của bạn..." data-i18n-placeholder="fbMessagePlaceholder"></textarea>
+        </div>
+
+        <!-- Include Diagnostic Info -->
+        <label class="checkbox-label">
+          <input id="fb-include-info" type="checkbox" checked />
+          <span data-i18n="fbIncludeInfo">Đính kèm thông tin thiết bị & phiên bản (NoirLight v2.5.1)</span>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <div class="fb-footer-actions">
+          <button id="btn-fb-copy" class="secondary-btn" type="button" data-i18n="fbCopyMsg">Sao chép nội dung</button>
+          <button id="btn-fb-send" class="primary-btn" type="button" data-i18n="fbSendEmail">Gửi qua Email</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1587,7 +1858,34 @@
         toastThemeDark: 'Theme: Dark',
         toastColorApplied: 'Color applied to Custom mode',
         toastPaused: 'Color Cycle paused',
-        toastResumed: 'Color Cycle resumed'
+        toastResumed: 'Color Cycle resumed',
+        scFeedback: 'Feedback',
+        aboutFeedbackBtn: 'Feedback',
+        feedbackTitle: 'Send Feedback',
+        fbCopyEmail: 'Copy Email',
+        fbCategory: 'Category',
+        fbCatBug: 'Bug Report',
+        fbCatFeature: 'Feature Idea',
+        fbCatUI: 'UI / UX',
+        fbCatOther: 'Other',
+        fbRating: 'Experience Rating (optional)',
+        fbSubject: 'Subject',
+        fbSubjectPlaceholder: 'e.g. Suggestion for NoirLight...',
+        fbMessage: 'Message',
+        fbMessagePlaceholder: 'Share your feedback, bug report, or idea...',
+        fbIncludeInfo: 'Include device & version info (NoirLight v2.5.1)',
+        fbCopyMsg: 'Copy Message',
+        fbSendEmail: 'Send via Email',
+        toastEmailCopied: 'Copied noirsuite@hotmail.com',
+        toastMsgCopied: 'Feedback content copied to clipboard',
+        toastMailOpening: 'Opening your email app...',
+        toastMsgEmpty: 'Please enter your feedback message first',
+        themeAuto: 'Auto',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        utilReset: 'Reset',
+        utilFeedback: 'Feedback',
+        utilAbout: 'About'
       };
 
       const TRANSLATIONS = {
@@ -1669,7 +1967,34 @@
           toastThemeDark: 'Giao diện: Tối',
           toastColorApplied: 'Đã áp dụng màu vào chế độ Tùy chỉnh',
           toastPaused: 'Đã tạm dừng đổi màu',
-          toastResumed: 'Đã tiếp tục đổi màu'
+          toastResumed: 'Đã tiếp tục đổi màu',
+          scFeedback: 'Phản hồi',
+          aboutFeedbackBtn: 'Góp ý',
+          feedbackTitle: 'Gửi phản hồi',
+          fbCopyEmail: 'Sao chép Email',
+          fbCategory: 'Phân loại',
+          fbCatBug: 'Báo lỗi',
+          fbCatFeature: 'Đề xuất tính năng',
+          fbCatUI: 'Giao diện',
+          fbCatOther: 'Khác',
+          fbRating: 'Đánh giá trải nghiệm (tùy chọn)',
+          fbSubject: 'Tiêu đề',
+          fbSubjectPlaceholder: 'Ví dụ: Góp ý cải thiện NoirLight...',
+          fbMessage: 'Nội dung phản hồi',
+          fbMessagePlaceholder: 'Nhập góp ý, báo lỗi hoặc đề xuất của bạn...',
+          fbIncludeInfo: 'Đính kèm thông tin thiết bị & phiên bản (NoirLight v2.5.1)',
+          fbCopyMsg: 'Sao chép nội dung',
+          fbSendEmail: 'Gửi qua Email',
+          toastEmailCopied: 'Đã sao chép noirsuite@hotmail.com',
+          toastMsgCopied: 'Đã sao chép nội dung phản hồi',
+          toastMailOpening: 'Đang mở ứng dụng Email của bạn...',
+          toastMsgEmpty: 'Vui lòng nhập nội dung phản hồi trước khi gửi',
+          themeAuto: 'Tự động',
+          themeLight: 'Sáng',
+          themeDark: 'Tối',
+          utilReset: 'Đặt lại',
+          utilFeedback: 'Góp ý',
+          utilAbout: 'Giới thiệu'
         },
         'zh-CN': { modeWhite: '纯白', modeBlack: '纯黑', modeCustom: '自定义', modeDrops: '水滴', modeCycle: '变色', quickOff: '快速关闭', brightness: '亮度', colorTemp: '色温', customColor: '自定义颜色', cycleSettings: '变色设置', cyclePalette: '调色板', palRainbow: '彩虹', palSunset: '日落', palOcean: '海洋', palPastel: '粉彩', palNeon: '霓虹', cycleTransition: '过渡效果', transSmooth: '平滑', transBreathe: '呼吸', cycleSpeed: '变色速度', cycleSaturation: '饱和度', pause: '暂停', resume: '继续', applyColor: '应用此颜色', lightingZone: '照明区域', zoneFull: '全屏', zoneSoftbox: '柔光箱', authorLabel: '作者', aboutTitle: '关于 NoirLight', close: '关闭', selectLanguage: '选择语言 (36)', searchLang: '搜索语言...' },
         'zh-TW': { modeWhite: '純白', modeBlack: '純黑', modeCustom: '自訂', modeDrops: '水滴', modeCycle: '變色', quickOff: '快速關閉', brightness: '亮度', colorTemp: '色溫', customColor: '自訂顏色', cycleSettings: '變色設定', palRainbow: '彩虹', palSunset: '日落', palOcean: '海洋', palPastel: '粉彩', palNeon: '霓虹', transSmooth: '平滑', transBreathe: '呼吸', pause: '暫停', resume: '繼續', applyColor: '套用顏色', lightingZone: '照明區域', zoneFull: '全螢幕', zoneSoftbox: '柔光箱', authorLabel: '作者', aboutTitle: '關於 NoirLight', close: '關閉' },
@@ -1804,7 +2129,12 @@
 
       const elAboutModal = document.getElementById('about-modal');
       const elChkStartup = document.getElementById('chk-about-startup');
+      const elFeedbackModal = document.getElementById('feedback-modal');
+      const elFbSubject = document.getElementById('fb-subject');
+      const elFbMessage = document.getElementById('fb-message');
+      const elFbIncludeInfo = document.getElementById('fb-include-info');
       const elThemeIcon = document.getElementById('theme-icon');
+      const elThemeLabel = document.getElementById('theme-label');
       const elMetaTheme = document.getElementById('meta-theme-color');
 
       /* =========================================
@@ -1935,28 +2265,57 @@
         toastTimer = setTimeout(() => elToast.classList.remove('show'), 2000);
       }
 
+      // Iframe-safe clipboard helper
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (_) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
       /* =========================================
-         8. THEME ENGINE (Auto System Dark/Light)
+         8. AUTO SYSTEM DARK / LIGHT THEME
          ========================================= */
       const mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-      function applyTheme() {
-        let resolved = state.themeMode;
-        if (resolved === 'auto') {
-          resolved = (mediaDark && mediaDark.matches) ? 'dark' : 'light';
+      function updateThemeUI() {
+        if (!elThemeIcon) return;
+        if (state.themeMode === 'auto') {
+          elThemeIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>';
+          if (elThemeLabel) elThemeLabel.textContent = t('themeAuto');
+        } else if (state.themeMode === 'light') {
+          elThemeIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+          if (elThemeLabel) elThemeLabel.textContent = t('themeLight');
+        } else {
+          elThemeIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          if (elThemeLabel) elThemeLabel.textContent = t('themeDark');
         }
+      }
+
+      function applyTheme() {
+        const systemDark = mediaDark ? mediaDark.matches : true;
+        const resolved = state.themeMode === 'auto' ? (systemDark ? 'dark' : 'light') : state.themeMode;
         document.documentElement.setAttribute('data-theme', resolved);
         if (elMetaTheme) {
           elMetaTheme.setAttribute('content', resolved === 'dark' ? '#0a0a0c' : '#f6f6fa');
         }
-        // Update theme button icon
-        if (state.themeMode === 'auto') {
-          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>';
-        } else if (state.themeMode === 'light') {
-          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-        } else {
-          elThemeIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        }
+        updateThemeUI();
       }
 
       if (mediaDark) {
@@ -2249,6 +2608,7 @@
           el.placeholder = t(el.dataset.i18nPlaceholder);
         });
         elBtnCyclePause.textContent = state.cyclePaused ? t('resume') : t('pause');
+        updateThemeUI();
       }
 
       function renderLangList(filter = '') {
@@ -2294,6 +2654,7 @@
       function closeModals() {
         elLangModal.classList.remove('open');
         elAboutModal.classList.remove('open');
+        elFeedbackModal.classList.remove('open');
       }
 
       function toggleFullscreen() {
@@ -2468,6 +2829,8 @@
       });
 
       // Header Buttons
+      document.getElementById('btn-feedback').addEventListener('click', () => openModal(elFeedbackModal));
+      document.getElementById('btn-about-feedback').addEventListener('click', () => openModal(elFeedbackModal));
       document.getElementById('btn-about').addEventListener('click', () => openModal(elAboutModal));
       document.getElementById('btn-lang').addEventListener('click', () => openModal(elLangModal));
       document.getElementById('btn-reset').addEventListener('click', resetToDefaults);
@@ -2487,9 +2850,85 @@
       document.getElementById('btn-close-lang').addEventListener('click', closeModals);
       document.getElementById('btn-close-about').addEventListener('click', closeModals);
       document.getElementById('btn-about-ok').addEventListener('click', closeModals);
+      document.getElementById('btn-close-feedback').addEventListener('click', closeModals);
       elLangModal.addEventListener('click', e => { if (e.target === elLangModal) closeModals(); });
       elAboutModal.addEventListener('click', e => { if (e.target === elAboutModal) closeModals(); });
+      elFeedbackModal.addEventListener('click', e => { if (e.target === elFeedbackModal) closeModals(); });
       elLangSearch.addEventListener('input', e => renderLangList(e.target.value));
+
+      // Feedback Modal Logic (noirsuite@hotmail.com)
+      const FEEDBACK_EMAIL = 'noirsuite@hotmail.com';
+      let fbCategory = 'bug';
+      let fbRating = 0;
+
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        copyToClipboard(FEEDBACK_EMAIL);
+        showToast(t('toastEmailCopied'));
+      });
+
+      document.querySelectorAll('#fb-category-group .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fbCategory = btn.dataset.cat;
+          document.querySelectorAll('#fb-category-group .pill-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.cat === fbCategory);
+          });
+        });
+      });
+
+      const starBtns = document.querySelectorAll('#fb-stars .star-btn');
+      function updateStars(val) {
+        starBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.star) <= val));
+      }
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.star);
+          fbRating = (fbRating === val) ? 0 : val;
+          updateStars(fbRating);
+        });
+        btn.addEventListener('mouseenter', () => updateStars(Number(btn.dataset.star)));
+      });
+      document.getElementById('fb-stars').addEventListener('mouseleave', () => updateStars(fbRating));
+
+      function buildFeedbackPayload() {
+        const catMap = { bug: t('fbCatBug'), feature: t('fbCatFeature'), ui: t('fbCatUI'), other: t('fbCatOther') };
+        const catLabel = catMap[fbCategory] || fbCategory;
+        const rawSubj = elFbSubject.value.trim();
+        const subject = `[NoirLight v2.5.1 - ${catLabel}] ${rawSubj || 'Feedback'}`;
+        const lines = [];
+        if (fbRating > 0) lines.push(`Rating: ${'★'.repeat(fbRating)}${'☆'.repeat(5 - fbRating)} (${fbRating}/5)`);
+        lines.push(elFbMessage.value.trim());
+        if (elFbIncludeInfo.checked) {
+          lines.push('', '---', `App: NoirLight v2.5.1`, `Language: ${state.lang}`, `Viewport: ${window.innerWidth}x${window.innerHeight}`);
+        }
+        return { subject, body: lines.join('\n') };
+      }
+
+      document.getElementById('btn-fb-send').addEventListener('click', () => {
+        if (!elFbMessage.value.trim()) {
+          elFbMessage.classList.remove('shake');
+          void elFbMessage.offsetWidth;
+          elFbMessage.classList.add('shake');
+          elFbMessage.focus();
+          showToast(t('toastMsgEmpty'));
+          return;
+        }
+        const { subject, body } = buildFeedbackPayload();
+        const mailtoUrl = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const a = document.createElement('a');
+        a.href = mailtoUrl;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(t('toastMailOpening'));
+      });
+
+      document.getElementById('btn-fb-copy').addEventListener('click', () => {
+        const { subject, body } = buildFeedbackPayload();
+        const fullText = `To: ${FEEDBACK_EMAIL}\nSubject: ${subject}\n\n${body}`;
+        copyToClipboard(fullText);
+        showToast(t('toastMsgCopied'));
+      });
 
       elChkStartup.checked = state.showAboutOnStartup;
       elChkStartup.addEventListener('change', e => {
@@ -2499,13 +2938,14 @@
 
       // Keyboard Shortcuts
       window.addEventListener('keydown', e => {
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
           if (e.key === 'Escape') closeModals();
           return;
         }
         const k = e.key.toLowerCase();
+        const anyModalOpen = elLangModal.classList.contains('open') || elAboutModal.classList.contains('open') || elFeedbackModal.classList.contains('open');
         if (k === 'escape') {
-          if (elLangModal.classList.contains('open') || elAboutModal.classList.contains('open')) {
+          if (anyModalOpen) {
             closeModals();
           } else {
             state.mode = 'black';
@@ -2513,7 +2953,7 @@
           }
           return;
         }
-        if (elLangModal.classList.contains('open') || elAboutModal.classList.contains('open')) return;
+        if (anyModalOpen) return;
 
         if (e.code === 'Space') {
           e.preventDefault();
@@ -2541,6 +2981,8 @@
           openModal(elLangModal);
         } else if (k === 'i') {
           openModal(elAboutModal);
+        } else if (k === 'b') {
+          openModal(elFeedbackModal);
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
           state.brightness = Math.min(100, state.brightness + 5);
