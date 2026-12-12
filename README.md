@@ -1,7 +1,6 @@
 <p align="center">
-  <img src="assets/logo.png" alt="NoirLight Logo" width="160" />
+  <img src="logo.png" alt="NoirLight Logo" width="160" />
 </p>
-
 <h1 align="center">NoirLight</h1>
 
 <p align="center">
