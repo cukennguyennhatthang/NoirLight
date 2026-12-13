@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.5.1-black?style=flat-square" alt="Version 2.5.1" />
+  <img src="https://img.shields.io/badge/Version-2.5.1-black?style=flat-square" alt="Version 2.5.2" />
   <img src="https://img.shields.io/badge/Format-Single%20HTML-white?style=flat-square&labelColor=black" alt="Single HTML" />
   <img src="https://img.shields.io/badge/Online-100%25-black?style=flat-square" alt="100% Online" />
   <img src="https://img.shields.io/badge/Languages-36%20(RTL%20Ready)-white?style=flat-square&labelColor=black" alt="36 Languages" />
